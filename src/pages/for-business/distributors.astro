@@ -1,6 +1,196 @@
 ---
-import HubPageShell from '../../components/HubPageShell.astro';
-import { HUBS } from '../../data/hubs';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EvidenceMediaCard from '../../components/EvidenceMediaCard.astro';
+import FactoryTierStrip from '../../components/FactoryTierStrip.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
+import siteData from '../../data/site.json';
+import { isProductionBuild } from '../../lib/content';
+import { withBase } from '../../lib/url';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildServiceSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  wrapGraph,
+} from '../../lib/schema';
+
+const pathname = '/for-business/distributors/';
+const pageTitle = `Smart Film Distributors — Regional Trade Supply | ${siteData.brandName}`;
+const pageDesc =
+  'Factory-direct automotive PDLC smart film distribution supply for North America, Middle East, and Europe. Cleanroom cutting, power-tested batches, and volume pricing sent by email.';
+
+const faqs = [
+  {
+    q: 'Which regions can apply for TSCDRIVE distribution supply?',
+    a: 'We welcome trade distributors across North America, the Middle East, Europe, Australia, and other regions serving tint shops and van upfitters.',
+  },
+  {
+    q: 'What sales support comes with distributor orders?',
+    a: 'You get 3-color swatch packs, clean unwatermarked product photos and switching videos, dry-fit install guides, and clear hardware spec sheets.',
+  },
+  {
+    q: 'How are distributor prices shared?',
+    a: 'All volume pricing is kept confidential and sent by email based on region, kit mix, and air or sea freight terms.',
+  },
+  {
+    q: 'Can we test samples before committing to volume stock?',
+    a: 'Yes. Start with a Tier 01 evaluation sample pack to inspect all 3 film colors and control boxes first.',
+  },
+];
+
+const jsonLd = wrapGraph([
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  buildWebPageSchema({
+    title: pageTitle,
+    description: pageDesc,
+    pathname,
+    imagePath: '/images/factory/roll-slitting-line.jpg',
+    dateModified: '2026-12-28',
+  }),
+  buildBreadcrumbSchema(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'For Business', href: '/for-business/' },
+      { label: 'Distributors' },
+    ],
+    pathname
+  ),
+  buildServiceSchema({
+    name: 'TSCDRIVE Regional Smart Film Distribution Supply',
+    description: pageDesc,
+    pathname,
+    serviceType: 'Regional Automotive PDLC Smart Film Distribution Supply',
+    audience: 'Automotive Accessories & Window Film Distributors',
+  }),
+  buildFaqSchema(faqs, pathname),
+]);
 ---
 
-<HubPageShell hub={HUBS['for-business/distributors']} />
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  pathname={pathname}
+  indexable={isProductionBuild()}
+  ogImage="/images/factory/roll-slitting-line.jpg"
+  ogImageAlt="Cleanroom roll slitting line supporting regional smart film distributors"
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="hub-hero" style="padding: 4.5rem 0 3.5rem;">
+    <div class="hub-hero-bg" aria-hidden="true">
+      <img src={withBase('/images/factory/roll-slitting-line.jpg')} alt="" />
+      <div class="hub-hero-scrim"></div>
+    </div>
+    <div class="container hub-hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span>/</span>
+        <a href={withBase('/for-business/')}>For Business</a>
+        <span>/</span>
+        <span aria-current="page">Distributors</span>
+      </nav>
+      <p class="ed-kicker ed-kicker-dark">SMART FILM DISTRIBUTORS · VOLUME SUPPLY</p>
+      <h1>Regional Supply for Automotive Film Distributors</h1>
+      <p class="lead">
+        Cleanroom-cut PDLC kits, power-tested batches, and unwatermarked sales media for regional
+        trade networks. Leave your email for distributor pricing.
+      </p>
+      <div class="actions">
+        <a
+          class="btn btn-primary"
+          href={`${withBase('/contact/')}?intent=distributor&tier=volume-bulk&source=${encodeURIComponent(pathname)}`}
+        >
+          Email for Distributor Price Schedule
+        </a>
+        <a class="btn btn-glass" href={withBase('/for-business/wholesale/')}>Wholesale Supply</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brief + 4-Card Supply Proof -->
+  <section class="section surface-paper" style="padding: 3.75rem 0;">
+    <div class="container">
+      <div class="ed-brief" data-geo-capsule style="margin-bottom: 2.5rem;">
+        <div class="ed-brief-main">
+          <p class="ed-kicker">DISTRIBUTOR SUMMARY</p>
+          <h2 class="ed-brief-title">Built for regional tint &amp; automotive accessories wholesalers</h2>
+          <p class="ed-brief-body">
+            TSCDRIVE gives regional distributors a clean 3-kit lineup (MODEL-D, Synchronous 1-to-4,
+            and 150 × 75 cm Roof), real unwatermarked demo videos, honest hardware specs, and
+            direct-from-line batch pricing sent confidentially by email.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="gap: 1.75rem;">
+        <EvidenceMediaCard
+          kicker="01 / Cleanroom Facility"
+          title="Dust-Controlled Roll Processing"
+          caption="Consistent 0.45 mm handling across repeat bulk batches."
+          img="/images/factory/cleanroom-corridor.jpg"
+        />
+        <EvidenceMediaCard
+          kicker="02 / Optical Inspection"
+          title="Backlit Roll QC Station"
+          caption="Visual defect screening on backlit inspection tables."
+          img="/images/factory/roll-inspection-light.jpg"
+        />
+        <EvidenceMediaCard
+          kicker="03 / Ready Sales Media"
+          title="Unwatermarked Showroom Demo Video"
+          caption="Real footage your sales reps can show to local tint shops."
+          img="/images/unique-v1/poster-showroom-3panel-tones.jpg"
+          video="/videos/unique-v1/showroom-3panel-tones.mp4"
+        />
+        <EvidenceMediaCard
+          kicker="04 / Precision Sizing · Video"
+          title="Cleanroom Sheet Cutting & Prep"
+          caption="Consistent sheet dimensions across repeat bulk shipments."
+          img="/images/factory/poster-qc-trimming.jpg"
+          video="/videos/factory/qc-trimming.mp4"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Supply Tiers + Compact FAQ -->
+  <section class="section surface-white" style="padding: 3.75rem 0;">
+    <div class="container">
+      <div style="margin-bottom: 3rem;">
+        <FactoryTierStrip source={pathname} heading="Regional Distribution & Bulk Supply Tiers" />
+      </div>
+
+      <div class="ed-split-block">
+        <div class="ed-split-left">
+          <p class="ed-kicker">DISTRIBUTOR FAQ</p>
+          <h2 style="font-size: 1.5rem;">Regional Trade Answers</h2>
+        </div>
+        <div class="ed-split-right">
+          <div class="ed-faq-list">
+            {faqs.map((faq) => (
+              <details class="ed-faq-row">
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContextualCta
+    eyebrow="REGIONAL DISTRIBUTOR DESK"
+    heading="Leave your email for volume EXW / FOB pricing"
+    lead="Share your target country, distribution channel, and initial sample or carton volume."
+    primaryLabel="Request Distributor Schedule"
+    intent="distributor"
+    tier="volume-bulk"
+    source={pathname}
+    secondaryLabel="View All 3 Kits"
+    secondaryHref="/products/"
+  />
+</BaseLayout>

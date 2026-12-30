@@ -16,11 +16,15 @@ const buildMode = getBuildMode();
           <span>{siteData.brandName}</span>
         </a>
         <p class="footer-desc">
-          Aftermarket automotive PDLC smart film kits, dry-fit installation documentation, and B2B
-          supply programs for tint shops, upfitters, and distributors.
+          Aftermarket automotive PDLC smart film kits, dry-fit installation videos, and factory-direct
+          supply for tint shops, van upfitters, and distributors.
+        </p>
+        <p class="footer-compliance" style="color: #cbd5e1; margin-bottom: 0.4rem;">
+          <strong>{siteData.company.legalName}</strong><br />
+          {siteData.company.fullAddress}
         </p>
         <p class="footer-compliance">
-          No unverified optical claims · Regional glazing regulations apply.
+          Honest hardware specs · Check local road glazing rules.
         </p>
       </div>
 
@@ -39,7 +43,7 @@ const buildMode = getBuildMode();
     </div>
 
     <div class="footer-bottom">
-      <span>{siteData.brandName} · Automotive Smart Film Architecture</span>
+      <span>{siteData.brandName} · {siteData.company.legalName}</span>
       <span>Build mode: <code>{buildMode}</code></span>
     </div>
   </div>

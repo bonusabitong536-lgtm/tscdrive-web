@@ -1,19 +1,49 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EvidenceMediaCard from '../components/EvidenceMediaCard.astro';
+import ContextualCta from '../components/ContextualCta.astro';
 import siteData from '../data/site.json';
 import { isProductionBuild } from '../lib/content';
 import { withBase } from '../lib/url';
+import {
+  buildBreadcrumbSchema,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  wrapGraph,
+} from '../lib/schema';
+
+const pathname = '/about/';
+const pageTitle = `About ${siteData.brandName} — Factory-Direct Car Smart Film`;
+const pageDesc =
+  'TSCDRIVE supplies aftermarket automotive PDLC smart film kits directly from cleanroom processing and power-on testing lines—built on honest specs and real footage.';
+
+const jsonLd = wrapGraph([
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  buildWebPageSchema({
+    title: pageTitle,
+    description: pageDesc,
+    pathname,
+    imagePath: '/images/factory/cleanroom-corridor.jpg',
+    dateModified: '2026-12-28',
+  }),
+  buildBreadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'About' }], pathname),
+]);
 ---
 
 <BaseLayout
-  title={`About ${siteData.brandName} | Automotive Smart Film`}
-  description="Learn about TSCDRIVE's aftermarket automotive PDLC smart film kits, honest metrology standards, and B2B installer-first focus."
-  pathname="/about/"
+  title={pageTitle}
+  description={pageDesc}
+  pathname={pathname}
   indexable={isProductionBuild()}
+  ogImage="/images/factory/cleanroom-corridor.jpg"
+  ogImageAlt="TSCDRIVE cleanroom processing line for automotive smart film"
+  jsonLd={jsonLd}
 >
-  <section class="hub-hero">
+  <section class="hub-hero" style="padding: 4.5rem 0 3.5rem;">
     <div class="hub-hero-bg" aria-hidden="true">
-      <img src={withBase('/images/demo-v2/real-showroom.jpg')} alt="" />
+      <img src={withBase('/images/factory/roll-coating-machine.jpg')} alt="" />
       <div class="hub-hero-scrim"></div>
     </div>
     <div class="container hub-hero-inner">
@@ -22,48 +52,139 @@ import { withBase } from '../lib/url';
         <span>/</span>
         <span aria-current="page">About</span>
       </nav>
-      <p class="eyebrow">ABOUT TSCDRIVE</p>
-      <h1>Honest Engineering for Aftermarket Automotive Smart Film</h1>
+      <p class="ed-kicker ed-kicker-dark">ABOUT TSCDRIVE · {siteData.company.legalName.toUpperCase()}</p>
+      <h1>Real Footage. Honest Specs. Factory-Direct Supply.</h1>
       <p class="lead">
-        TSCDRIVE focuses on aftermarket automotive PDLC smart film kits, real unwatermarked
-        installation documentation, and transparent B2B support for tint shops and upfitters.
+        Operated by {siteData.company.legalName} in Guangzhou, China—supplying 0.45 mm car PDLC
+        smart film kits straight from cleanroom cutting and power-tested QC lines.
       </p>
     </div>
   </section>
 
-  <section class="section surface-white">
+  <!-- Company Overview Banner & Verified Address -->
+  <section class="section surface-white" style="padding: 3.5rem 0 2.5rem;">
     <div class="container">
-      <div class="grid grid-3">
-        <div class="card">
-          <span class="badge">ZERO FABRICATED SPECS</span>
-          <h3>Measured Facts Only</h3>
-          <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">
-            We publish verified physical dimensions (50 × 100 cm, 75 × 150 cm, 0.45 mm) and electrical
-            architecture (DC 12V → AC 60V), while marking unmeasured optical figures explicitly pending lab testing.
-          </p>
+      <div class="ed-ledger-head" style="margin-bottom: 1.25rem;">
+        <div>
+          <p class="ed-kicker">COMPANY PROFILE</p>
+          <h2 style="margin: 0;">{siteData.company.legalName}</h2>
         </div>
-        <div class="card">
-          <span class="badge">SAFETY FIRST</span>
-          <h3>Jurisdiction-Scoped Guidance</h3>
-          <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">
-            We prioritize fixed panoramic roofs, interior van partitions, and parked privacy rather
-            than making unsafe blanket legality claims for front driving glass.
-          </p>
-        </div>
-        <div class="card">
-          <span class="badge">B2B FOCUS</span>
-          <h3>Built for Real Shop Workflows</h3>
-          <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">
-            Every kit includes clear dry-fit temperature guidance, 2–3 mm edge clearance rules, and
-            upfront CR2032 air-freight battery notices so shops face zero surprises.
-          </p>
-        </div>
+        <span class="ed-mono-note">{siteData.company.legalNameZh}</span>
       </div>
 
-      <div class="actions" style="margin-top: 2.25rem;">
-        <a class="btn btn-primary" href={withBase('/products/')}>Explore 3 Kit Systems →</a>
-        <a class="btn btn-secondary" href={withBase('/contact/')}>Contact TSCDRIVE</a>
+      <figure style="margin: 0; border: 1px solid #d4d7de; border-radius: var(--radius); overflow: hidden; background: #f8f9fb;">
+        <img
+          src={withBase('/images/factory/company-profile-banner.jpg')}
+          alt={`${siteData.company.legalName} reception, assembly workshop, and stock warehouse`}
+          style="width: 100%; aspect-ratio: 4 / 1; object-fit: cover; display: block;"
+        />
+        <figcaption style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding: 1rem 1.25rem; border-top: 1px solid #d4d7de; font-size: 0.88rem; color: #252b36;">
+          <span>
+            <strong style="color: var(--ink);">Address:</strong> {siteData.company.fullAddress}
+          </span>
+          <a href={withBase('/contact/')} class="ed-text-link">Contact Our Team</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3 Straight Promises -->
+  <section class="section surface-paper" style="padding: 3.75rem 0;">
+    <div class="container">
+      <div class="ed-col-3">
+        <div class="ed-col-item">
+          <span class="ed-mono-note">01 / Honest Specs</span>
+          <h3>Measured Facts Only</h3>
+          <p>
+            We publish real hardware specs (100 × 50 cm, 150 × 75 cm, 0.45 mm, DC 12V to AC 60V)
+            and mark unmeasured optical VLT or heat numbers clearly as Pending.
+          </p>
+        </div>
+        <div class="ed-col-item">
+          <span class="ed-mono-note">02 / Safety First</span>
+          <h3>Clear Legal Boundaries</h3>
+          <p>
+            We recommend fixed panoramic sunroofs, rear glass, and van dividers first—and never make
+            unsafe global legality promises for front driving windshields.
+          </p>
+        </div>
+        <div class="ed-col-item">
+          <span class="ed-mono-note">03 / Direct Supply</span>
+          <h3>Built for Working Shops</h3>
+          <p>
+            Real dry-fit videos, upfront CR2032 air-freight battery notices, and confidential
+            factory-direct pricing sent by email to protect shop margins.
+          </p>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- 6-Tile Real Facility, QC & Fulfillment Media Wall -->
+  <section class="section surface-white" style="padding: 3.75rem 0;">
+    <div class="container">
+      <div class="ed-ledger-head" style="margin-bottom: 1.75rem;">
+        <div>
+          <p class="ed-kicker">INSIDE OUR SUPPLY CHAIN</p>
+          <h2 style="margin: 0;">Cleanroom Line, Power-On QC &amp; Export Packing</h2>
+        </div>
+        <a href={withBase('/products/')} class="ed-text-link">View All 3 Kits</a>
+      </div>
+
+      <div class="grid grid-3" style="gap: 1.5rem;">
+        <EvidenceMediaCard
+          kicker="Optical QC"
+          title="Backlit Roll Inspection Line"
+          caption="Visual optical check across master PDLC rolls."
+          img="/images/factory/roll-inspection-light.jpg"
+        />
+        <EvidenceMediaCard
+          kicker="Precision Cutting · Video"
+          title="Cleanroom Sheet Trimming"
+          caption="Dust-free sizing before edge busbar work."
+          img="/images/factory/poster-qc-trimming.jpg"
+          video="/videos/factory/qc-trimming.mp4"
+        />
+        <EvidenceMediaCard
+          kicker="Electrodes · Video"
+          title="Copper Foil Busbar Bonding"
+          caption="Conductive edge fabrication for AC 60V drive."
+          img="/images/factory/poster-qc-copper-busbar.jpg"
+          video="/videos/factory/qc-copper-busbar.mp4"
+        />
+        <EvidenceMediaCard
+          kicker="Showroom Wall · Video"
+          title="Multi-Panel Display Showroom"
+          caption="Live 12V demonstration glass panels in action."
+          img="/images/unique-v1/poster-showroom-display-wall.jpg"
+          video="/videos/unique-v1/showroom-display-wall.mp4"
+        />
+        <EvidenceMediaCard
+          kicker="Dual Glass · Video"
+          title="Dual-Pane Grey Film Switching"
+          caption="Side-by-side real glass ON/OFF switching test."
+          img="/images/unique-v1/poster-showroom-dual-grey.jpg"
+          video="/videos/unique-v1/showroom-dual-grey.mp4"
+        />
+        <EvidenceMediaCard
+          kicker="Export Stock"
+          title="Dust-Sealed Ready Film Rolls"
+          caption="Protected roll inventory ready for global dispatch."
+          img="/images/factory/dispatch-sealed-rolls.jpg"
+        />
+      </div>
+    </div>
+  </section>
+
+  <ContextualCta
+    eyebrow="WORK WITH TSCDRIVE"
+    heading="Leave your email for factory-direct pricing or samples"
+    lead="Tell us your shop name, country, and preferred kit—we send the direct-from-line price sheet."
+    primaryLabel="Email for Factory Price Sheet"
+    intent="sample-kit"
+    tier="sample-1-kit"
+    source={pathname}
+    secondaryLabel="Explore B2B Supply"
+    secondaryHref="/for-business/"
+  />
 </BaseLayout>

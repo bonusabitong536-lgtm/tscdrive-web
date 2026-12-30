@@ -4,8 +4,34 @@
     { "label": "Applications", "href": "/applications/" },
     { "label": "Technology", "href": "/technology/" },
     { "label": "Installation", "href": "/installation/" },
-    { "label": "For Business", "href": "/for-business/" },
-    { "label": "Blog", "href": "/blog/" }
+    {
+      "label": "For Business",
+      "href": "/for-business/",
+      "children": [
+        {
+          "label": "B2B Supply Overview",
+          "desc": "Factory-direct trade pathways",
+          "href": "/for-business/"
+        },
+        {
+          "label": "Installer Program",
+          "desc": "For tint shops, PPF & van studios",
+          "href": "/for-business/installer-program/"
+        },
+        {
+          "label": "Wholesale & Bulk",
+          "desc": "Mixed kits & export packing",
+          "href": "/for-business/wholesale/"
+        },
+        {
+          "label": "Distributors",
+          "desc": "Regional trade & volume supply",
+          "href": "/for-business/distributors/"
+        }
+      ]
+    },
+    { "label": "Blog", "href": "/blog/" },
+    { "label": "About", "href": "/about/" }
   ],
   "footer": [
     {
@@ -31,12 +57,12 @@
     {
       "group": "For Business & Support",
       "links": [
-        { "label": "B2B Partner Hub", "href": "/for-business/" },
+        { "label": "B2B Supply Overview", "href": "/for-business/" },
         { "label": "Wholesale & Bulk Supply", "href": "/for-business/wholesale/" },
-        { "label": "Installer Partner Program", "href": "/for-business/installer-program/" },
+        { "label": "Installer Program", "href": "/for-business/installer-program/" },
         { "label": "Regional Distributors", "href": "/for-business/distributors/" },
         { "label": "Dry-Fit Installation Guide", "href": "/installation/" },
-        { "label": "Contact & Sample Quote", "href": "/contact/" }
+        { "label": "Contact & Factory Quote", "href": "/contact/" }
       ]
     },
     {

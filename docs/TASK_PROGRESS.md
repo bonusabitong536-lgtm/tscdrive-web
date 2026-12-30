@@ -43,20 +43,26 @@
 | `T-016` | Phase 2 | 起草 6 套页面模板（A1–A6）SEO/GEO/UX 实施标准文档 v0.9 草案，作为 6 个标杆页先行验证与后续批量铺开的基线规范 | `done` | 2026-12-20 | 已输出 `docs/PAGE_TEMPLATE_STANDARDS.md`（v0.9 草案），含全局合规事实库、SEO/GEO/UX 底座规范、24 Hub 模板归属、6 套模板逐屏蓝图、6 个标杆页实拍素材绑定与 v0.9→v1.0 修订台账 |
 | `T-017` | Phase 2 | 升级全站 SEO/GEO 共享底座（Schema、`og:image`、6 个复用组件、`contact` 预填、`llms.txt`、门禁脚本）并落地 6 套模板首批 6 个标杆页供实机调优 | `done` | 2026-12-20 | 底座与 A1–A6 共 6 个标杆页全部完工：`src/lib/schema.ts`、`SEO.astro`、`BaseLayout.astro`、6 个复用组件、`contact.astro` 预填、`llms.txt.ts`、`check-built-site.mjs` 扩展、`ShowcaseEditorialV2.astro`、`ProductLayout.astro`、`installer-program.astro`、`sunroof-panoramic-roof.astro`、`installation.astro`、`cost-buying-guides.astro`；双模式构建与门禁全 0 错误 0 断链 |
 | `T-018` | Phase 2 | 彻底“去 AI 味”工业编辑风视觉重构 + 升级为「源头产线直供（隐藏价格、询价留邮件）」定位，裁净电商框图、提取无水印工厂实拍与工艺视频、替换穿帮视频并刷新 6 个标杆页 | `done` | 2026-12-20 | 已完成：`.gitignore` 保护 `工厂素材/`；裁净 9 张 SKU 图至 `public/images/clean-v3/`；切分无尘车间与出厂包装实拍至 `public/images/factory/` 并转码 4 条无水印产线/QC 视频至 `public/videos/factory/`；重构全局工业编辑风 CSS 与 8 个组件（新增 `FactoryLineProof`、`FactoryTierStrip`）；全面刷新 `contact.astro`、`llms.txt` 及 A1–A6 共 6 个标杆页；经二次浏览器实机巡检与截图确认通过，双模式构建 0 错误 0 断链 |
+| `T-019` | Phase 2 | 按用户提供的 8 栏目结构（产品介绍 / 常用与定制尺寸及场景 / 三色与透明度参数 / 白灰黑独立透明度视频 / 4 种控制方式 / 安装视频教程 / 公司形象品控交付信用度 / 底部联系表单）重构首页 `/`（延续去 AI 味工业编辑风与合规红线） | `done` | 2026-12-28 | 已完成：转码 4 条纯净轻量演示视频（白/灰/黑单色透明↔不透明 + 旋钮手控）至 `public/videos/home-v4/` 与 `public/images/home-v4/`；新建 `src/components/HomeArchitectural.astro` 并接入 `src/pages/index.astro`（完整 8 栏目 + 6 条 `VideoObject` + `FAQPage` + 严守前挡风法规与未测 VLT 红线）；通过双模式构建校验（0 error/0 warning/0 断链）及浏览器全屏逐栏巡检复核 |
+| `T-020` | Phase 2 | 按用户反馈“文字太多、多用图片和视频”大幅精简首页 8 栏目文字量（可见文字砍 60%+），强化至 14 条实拍视频 + 14 张实拍图视觉墙并保留完整 SEO/GEO 语义底座 | `done` | 2026-12-28 | 已完成：重写 `src/components/HomeArchitectural.astro`，砍掉 3 张长文字大表与全部卡片列表段落，强化为 14 条点击即播无水印视频 + 14 张高清实拍图视觉墙，首页 DOM 总词数由 1,940 降至 1,017（含收起 FAQ），`astro check` 0 error/0 warning/0 hint，双模式构建 0 断链 |
+| `T-021` | 规范建设 | 新增项目文案规则：页面方案表达一律使用简洁易懂的英文（Plain English），多图多视频少文字 | `done` | 2026-12-28 | 已写入 `AGENTS.md` §1.6 并同步至 `docs/PAGE_TEMPLATE_STANDARDS.md` §2.1 |
+| `T-022` | Phase 2 | 执行骨架统一改版第 1 批（核心转化与产品共 10 页：首页 Plain English 润色 + `/products/` + 3 款产品页 + 4 个 `/for-business/*` 页 + `/about/`），全线对齐“多图多视频 + 极少文字 + Plain English + 源头产线直供（隐藏价格、留邮箱）” | `done` | 2026-12-28 | 已完成 10 页重构与润色：首页、`products/index.astro`、`ProductLayout.astro`（覆盖 3 款产品页）、`for-business/{index,installer-program,wholesale,distributors}.astro`、`about.astro`；`astro check` 64 文件 0 error/0 warning/0 hint，双模式构建 0 断链，浏览器 5 页实机巡检全 0 缺陷 |
+| `T-023` | Phase 2 | 升级顶部全局导航：将 `About` 移入一级导航，并为 `For Business` 增加 4 项二级下拉菜单（同步兼容桌面悬停/键盘聚焦与移动端折叠子列表） | `done` | 2026-12-28 | 已更新 `src/data/navigation.json`、`src/components/Header.astro`、`src/styles/global.css` |
+| `T-024` | Phase 2 | 处理 `公司图片.png`（去 `INCARPASSION` 与 `incarpassion.com` 水印、保留真实公司名）并结合 `公司信息.txt` 完整接入首页公司板块、`/about/`、`/contact/`、Footer、Schema 与 `llms.txt` | `done` | 2026-12-28 | 已无损修图导出 `public/images/factory/company-profile-banner.jpg`（1400×350，4:1 全宽不裁切，干净移除 `INCARPASSION` 与 `incarpassion.com` 水印并完整保留 `广州市天朗汽车用品有限公司` / `Guangzhou Tianlang Car Accessories Co., Ltd.`）；已接入 `site.json`、`schema.ts`（`Organization.legalName` + `PostalAddress`）、`HomeArchitectural.astro`（Section 07 顶部全宽横幅 + 公司信息条）、`about.astro`、`contact.astro`、`Footer.astro`、`llms.txt.ts`；双模式构建 0 错误 0 断链，浏览器实机截图验收通过 |
+| `T-025` | Phase 2 | 新增「素材严禁同页重复、跨页尽量错开」项目规则，增补新无水印实拍图片与视频素材，并对已改版页面及构建门禁完成全量素材去重 | `paused` | 2026-12-30 | 已写入 `AGENTS.md` §1.7；已从无水印素材库新转码 6 条演示视频与封面至 `public/videos/unique-v1/` & `public/images/unique-v1/`；已完成首页、`about.astro`、`for-business/*` 共 6 页去重；待后续继续清理 `ProductLayout.astro`、`sunroof-panoramic-roof.astro`、`installation.astro` 同页重复 |
+| `T-026` | Phase 2 | 按用户授权将首页 8 栏目精简版、第 1 批骨架改版（10 页）、新二级导航、公司无水印横幅与实体信息、部分去重素材提交并推送至 `origin/main` 更新 GitHub Pages 预览 | `done` | 2026-12-30 | 已推送至 `github.com/gasslerweismandh932-creator/tscdrive-demo`（`main` 分支，严格排除本地微信截图与原始素材），触发 GitHub Pages 自动部署预览 |
 | `T-018` | Phase 2 | 为 `工厂素材/` 文件夹下全部图片与视频建立素材索引文件，描述内容、场景与可用性 | `done` | 2026-12-20 | 已生成 `工厂素材/MEDIA_INDEX.md`（覆盖 3 张图片 + 6 个视频，含分辨率/时长、内容场景、水印/合规提醒及按场景检索） |
 
 ---
 
 ## 3. 最新交接备忘（Next Session Handoff）
 
-- **更新时间**：2026-12-20 17:28
+- **更新时间**：2026-12-30 20:32
 - **当前已完成与已确认**：
-  1. **「去 AI 味」工业编辑风重构 + 「源头产线直供（隐藏价格、询价留邮件）」升级全部完成（`T-018`）**：
-     - 资产治理：`工厂素材/` 已加入 `.gitignore`；9 张 SKU 产品图已彻底裁净粉红边框与未实测 VLT 冲突文字（`public/images/clean-v3/`）；从 `工厂素材/` 安全提取无尘车间单图、珍珠棉防震出厂打包实拍与 4 条无水印产线/通电老化全检短视频（`public/images/factory/` & `public/videos/factory/`，严格剔除第三方厂名图与模糊 CPST 拼图）；替换带烧录字幕的首页 Hero 视频与带笑脸贴纸的施工视频。
-     - 视觉与组件升级：全面去盒化、去 4px 彩色粗边框、去药丸海、去 `GEO`/`CHECK 01` 内部词，采用 1px 极细分割线 + 不对称编辑排版 + 点击加载播放视频封面 + 6px 素色状态点；新增 `FactoryLineProof.astro` 与 `FactoryTierStrip.astro`（全站隐藏公开价格，引导留企业邮箱索取厂价表）；修复 Hero 副标题对比度、`&amp;` 字面量与漏空格 Bug。
-     - 定位边界：采用「源头产线直供（Factory-Direct Supply）」，`/for-business/oem-custom-supply/` 继续保持 **Gated 锁定**。
-     - 二次实机复核与构建校验：`astro check` 0 error/0 warning/0 hint，双模式构建全通过（生产 27 页、26 sitemap URL、1,466 内链 0 断链），浏览器二次截图确认脱胎换骨。
+  1. **骨架统一改版第 1 批（10 页）+ 导航升级 + 实体公司信息与无水印横幅 + 部分去重素材（`T-022`–`T-025`）**：
+     - 10 个核心转化与产品页均已拉齐为「多图多视频 + 极少文字 + Plain English + 源头产线直供（隐藏价格、留邮箱）」，导航已新增 `About` 一级项与 `For Business` 四项二级下拉菜单。
+     - 公司三联横幅 `public/images/factory/company-profile-banner.jpg` 已无损去除 `INCARPASSION` 与 `incarpassion.com` 水印、保留真实公司名，并与 `公司信息.txt` 完整接入首页 Section 07、`/about/`、`/contact/`、全局 Footer、`Organization` Schema 与 `/llms.txt`。
+     - `T-025` 去重已写入 `AGENTS.md` §1.7、新转码 `public/videos/unique-v1/`（6 条）并完成首页 / `about` / `for-business/*` 共 6 页去重；剩余 `ProductLayout.astro`、`sunroof-panoramic-roof.astro`、`installation.astro` 同页重复待后续收尾。
+     - 校验：`astro check` 64 文件 0 error/0 warning/0 hint，`build:test` & `build:prod` 0 断链 0 泄漏。
 - **下一优先任务**：
-  - 用户在本机 `http://127.0.0.1:4321/` 刷新复核这 6 个改版后的标杆页；
-  - 确认最终满意后，反向修订 `docs/PAGE_TEMPLATE_STANDARDS.md` 升级为 **v1.0 定稿**（固化去 AI 味工业编辑风 + 源头产线直供规范）；
-  - 按 v1.0 标准批量升级其余 18 个 Active Hub，随后推进 Batch 3（`T-011`）。
+  - 推送本次预览更新到 GitHub `origin/main`（`T-026`）；后续待用户验收后，完成 `T-025` 剩余去重收尾并推进 **第 2 批（9 页：4 个 `/applications/*` + 4 个 `/technology/*` + `/installation/`）** 与 **第 3 批（7 页 + 定稿标准文档 `v1.0`）**。

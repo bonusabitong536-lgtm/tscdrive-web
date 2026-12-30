@@ -208,6 +208,17 @@ const jsonLd = wrapGraph([
           </div>
 
           <div class="ed-ruled-row">
+            <p class="ed-kicker">COMPANY &amp; LOCATION</p>
+            <h3>{siteData.company.legalName}</h3>
+            <p style="margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--ink-muted); line-height: 1.55;">
+              {siteData.company.fullAddress}
+            </p>
+            <p class="ed-mono-note" style="margin: 0.45rem 0 0;">
+              {siteData.company.legalNameZh}
+            </p>
+          </div>
+
+          <div class="ed-ruled-row">
             <p class="ed-kicker">TECHNICAL REFERENCES</p>
             <div style="display: grid; gap: 0.15rem; margin-top: 0.5rem;">
               <a class="ed-side-link" href={withBase('/products/')}>Compare All 3 Kit Systems</a>

@@ -1,6 +1,207 @@
 ---
-import HubPageShell from '../../components/HubPageShell.astro';
-import { HUBS } from '../../data/hubs';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EvidenceMediaCard from '../../components/EvidenceMediaCard.astro';
+import FactoryTierStrip from '../../components/FactoryTierStrip.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
+import siteData from '../../data/site.json';
+import { isProductionBuild } from '../../lib/content';
+import { withBase } from '../../lib/url';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildServiceSchema,
+  buildVideoSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  wrapGraph,
+} from '../../lib/schema';
+
+const pathname = '/for-business/wholesale/';
+const pageTitle = `PDLC Smart Film Wholesale & Bulk Supply | ${siteData.brandName}`;
+const pageDesc =
+  'Factory-direct PDLC smart film wholesale kits and rolls for tint shops and bulk buyers. Foam-protected export packing, power-tested batches, and direct pricing sent by email.';
+
+const faqs = [
+  {
+    q: 'Can I mix different kits and colors in one wholesale order?',
+    a: 'Yes. You can combine MODEL-D, Synchronous (1-to-4), and 150 × 75 cm Roof kits across White, Grey, and Black in a single shipment.',
+  },
+  {
+    q: 'How are wholesale orders packed for international shipping?',
+    a: 'Wired film sheets are rolled inside thick insulated foam sleeves, and matching controllers, harnesses, and remotes ship in dedicated export cartons.',
+  },
+  {
+    q: 'Are wholesale prices listed publicly?',
+    a: 'No. We send tiered factory-direct wholesale sheets by email to protect partner pricing.',
+  },
+  {
+    q: 'Are CR2032 batteries included in wholesale air shipments?',
+    a: 'No. International air-freight safety rules exclude lithium coin batteries. Stock standard CR2032 3V cells locally.',
+  },
+];
+
+const jsonLd = wrapGraph([
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  buildWebPageSchema({
+    title: pageTitle,
+    description: pageDesc,
+    pathname,
+    imagePath: '/images/factory/dispatch-shockproof-kits.jpg',
+    dateModified: '2026-12-28',
+  }),
+  buildBreadcrumbSchema(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'For Business', href: '/for-business/' },
+      { label: 'Wholesale' },
+    ],
+    pathname
+  ),
+  buildServiceSchema({
+    name: 'TSCDRIVE PDLC Smart Film Wholesale Supply',
+    description: pageDesc,
+    pathname,
+    serviceType: 'Wholesale Automotive PDLC Smart Film Kits & Export Supply',
+    audience: 'Auto Tint Shops, Bulk Trade Buyers, Fleet Upfitters',
+  }),
+  buildVideoSchema({
+    name: 'Pre-Shipment Power-On Testing for Wholesale Batches',
+    description: 'Bench test rack checking smart film batches before export packing.',
+    thumbnailPath: '/images/factory/poster-qc-burnin-test.jpg',
+    contentPath: '/videos/factory/qc-burnin-test.mp4',
+  }),
+  buildFaqSchema(faqs, pathname),
+]);
 ---
 
-<HubPageShell hub={HUBS['for-business/wholesale']} />
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  pathname={pathname}
+  indexable={isProductionBuild()}
+  ogImage="/images/factory/dispatch-shockproof-kits.jpg"
+  ogImageAlt="Wholesale automotive PDLC smart film rolls and kit boxes packed for export"
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="hub-hero" style="padding: 4.5rem 0 3.5rem;">
+    <div class="hub-hero-bg" aria-hidden="true">
+      <img src={withBase('/images/factory/roll-inspection-light.jpg')} alt="" />
+      <div class="hub-hero-scrim"></div>
+    </div>
+    <div class="container hub-hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span>/</span>
+        <a href={withBase('/for-business/')}>For Business</a>
+        <span>/</span>
+        <span aria-current="page">Wholesale</span>
+      </nav>
+      <p class="ed-kicker ed-kicker-dark">PDLC SMART FILM WHOLESALE · FACTORY-DIRECT</p>
+      <h1>Wholesale Automotive Smart Film Kits &amp; Rolls</h1>
+      <p class="lead">
+        Mix 2-door, 4-door, and 150 × 75 cm kits in one direct-from-line shipment. Leave your email
+        for wholesale tier pricing.
+      </p>
+      <div class="actions">
+        <a
+          class="btn btn-primary"
+          href={`${withBase('/contact/')}?intent=wholesale&tier=shop-wholesale&source=${encodeURIComponent(pathname)}`}
+        >
+          Email for Wholesale Price Sheet
+        </a>
+        <a class="btn btn-glass" href={withBase('/products/')}>See All 3 Kits</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packing & QC Visual Gallery -->
+  <section class="section surface-paper" style="padding: 3.75rem 0;">
+    <div class="container">
+      <div class="ed-brief" data-geo-capsule style="margin-bottom: 2.5rem;">
+        <div class="ed-brief-main">
+          <p class="ed-kicker">WHOLESALE SUMMARY</p>
+          <h2 class="ed-brief-title">Direct-from-line wholesale supply with safe export packing</h2>
+          <p class="ed-brief-body">
+            TSCDRIVE supplies wholesale automotive PDLC kits directly from cleanroom cutting and
+            power-on QC lines. Mix MODEL-D, Synchronous (1-to-4), and 150 × 75 cm kits across White,
+            Grey, and Black—packed in shockproof foam roll sleeves with matched hardware cartons.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="gap: 1.75rem;">
+        <EvidenceMediaCard
+          kicker="01 / Export Packing"
+          title="Foam Sleeves & Matched Control Boxes"
+          caption="Rolled sheets protected in insulated sleeves alongside boxed controllers and 10-key remotes."
+          img="/images/factory/dispatch-shockproof-kits.jpg"
+        />
+        <EvidenceMediaCard
+          kicker="02 / Pre-Shipment QC"
+          title="Powered Bench Testing Before Packing"
+          caption="Outgoing batches run on voltage-checked test racks before boxing."
+          img="/images/factory/poster-qc-burnin-test.jpg"
+          video="/videos/factory/qc-burnin-test.mp4"
+        />
+        <EvidenceMediaCard
+          kicker="03 / Wired Film Rolls"
+          title="Pre-Wired Automotive PDLC Rolls"
+          caption="Busbar leads attached and protected prior to roll sealing."
+          img="/images/factory/dispatch-wired-rolls.jpg"
+        />
+        <EvidenceMediaCard
+          kicker="04 / Sealed Stock"
+          title="Dust-Sealed Roll Inventory"
+          caption="Clean protective wrap ready for mixed shop or distributor cartons."
+          img="/images/factory/dispatch-sealed-rolls.jpg"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Wholesale Tier Table + Kit Mix -->
+  <section class="section surface-white" style="padding: 3.75rem 0;">
+    <div class="container">
+      <div style="margin-bottom: 3rem;">
+        <FactoryTierStrip source={pathname} heading="Wholesale & Bulk Order Tiers (Prices via Email)" />
+      </div>
+
+      <div class="ed-split-block">
+        <div class="ed-split-left">
+          <p class="ed-kicker">WHOLESALE FAQ</p>
+          <h2 style="font-size: 1.5rem;">Bulk Order Answers</h2>
+          <div style="display:grid;gap:0.2rem;margin-top:1rem;">
+            <a class="ed-side-link" href={withBase('/products/')}>Compare All 3 Kits</a>
+            <a class="ed-side-link" href={withBase('/for-business/installer-program/')}>Installer Program</a>
+            <a class="ed-side-link" href={withBase('/for-business/distributors/')}>Regional Distributors</a>
+          </div>
+        </div>
+        <div class="ed-split-right">
+          <div class="ed-faq-list">
+            {faqs.map((faq) => (
+              <details class="ed-faq-row">
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContextualCta
+    eyebrow="WHOLESALE QUOTE DESK"
+    heading="Leave your email for wholesale pricing & freight estimates"
+    lead="Share your target kit mix, colors, and destination country—we reply with direct-from-line pricing."
+    primaryLabel="Request Wholesale Price List"
+    intent="wholesale"
+    tier="shop-wholesale"
+    source={pathname}
+    secondaryLabel="Regional Distributors"
+    secondaryHref="/for-business/distributors/"
+  />
+</BaseLayout>

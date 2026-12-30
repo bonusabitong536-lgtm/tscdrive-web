@@ -1,12 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
-import AnswerCapsule from '../components/AnswerCapsule.astro';
 import EvidenceMediaCard from '../components/EvidenceMediaCard.astro';
 import SpecStatusTable from '../components/SpecStatusTable.astro';
-import ZoneComplianceMap from '../components/ZoneComplianceMap.astro';
-import FactoryLineProof from '../components/FactoryLineProof.astro';
-import StructuredFaq from '../components/StructuredFaq.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import siteData from '../data/site.json';
 import { isIndexableInCurrentMode } from '../lib/content';
@@ -34,219 +30,238 @@ const fullTitle = `${data.title} | ${siteData.brandName}`;
 const primaryImage = data.images[0] ?? '/images/clean-v3/indep-grey.jpg';
 const galleryImages = data.images.map((src) => withBase(src));
 
+interface KitMediaTile {
+  kicker: string;
+  title: string;
+  caption: string;
+  img: string;
+  video?: string;
+}
+
 interface ProductProfile {
   eyebrow: string;
+  shortLead: string;
   heroSpecs: string[];
-  capsuleTitle: string;
-  capsuleAnswer: string;
-  capsuleTags: Array<{ label: string; value: string }>;
-  boxBreakdown: Array<{ label: string; detail: string }>;
+  summaryTitle: string;
+  summaryText: string;
   toneImageMap: Record<string, string>;
+  mediaWall: KitMediaTile[];
+  videoMeta?: { title: string; caption: string; src: string; poster: string };
   faqs: Array<{ q: string; a: string }>;
-  video?: {
-    title: string;
-    caption: string;
-    src: string;
-    poster: string;
-    bullets: string[];
-  };
 }
 
 const profiles: Record<string, ProductProfile> = {
   'independent-control-kit': {
-    eyebrow: 'MODEL-D · REMOTE CONTROL WINDOW TINT · FACTORY-DIRECT',
-    heroSpecs: [
-      'Per-Window DC 12V to AC 60V Controller',
-      '10-Key Multi-Channel Remote',
-      '50 × 100 cm (19.69 × 39.37 in)',
-      '0.45 mm Dry-Fit PDLC',
-    ],
-    capsuleTitle: 'How the MODEL-D Independent Control Kit differs from synchronous kits',
-    capsuleAnswer:
-      'The TSCDRIVE MODEL-D Independent Control Kit assigns one dedicated DC 12V-to-AC 60V controller box to each window and pairs them to a 10-key multi-channel wireless remote. Unlike centralized 1-to-4 synchronous kits that switch every window together, MODEL-D allows independent per-window or group switching—dispatched directly from production lines with factory pricing sent by email.',
-    capsuleTags: [
-      { label: 'Corrected Sheet Size', value: '50 × 100 cm (19.69 × 39.37 in)' },
-      { label: 'Available Sets', value: '2-Door or 4-Door (Dedicated Side-Window Kit)' },
-      { label: 'Pricing Policy', value: 'Factory-Direct Quote via Email' },
-    ],
-    boxBreakdown: [
-      {
-        label: 'PDLC Smart Film Sheets (2 or 4 pcs)',
-        detail: 'Each sheet measures 50 × 100 cm (19.69 × 39.37 in) at 0.45 mm thickness with pre-bonded copper busbar leads, ready for dry-fit trimming.',
-      },
-      {
-        label: 'Independent Controller Boxes (MODEL-D)',
-        detail: 'One dedicated DC 12V to AC 60V drive box per window (2 boxes for LR/RR or 4 boxes for LF/RF/LR/RR), keeping channel isolation clean.',
-      },
-      {
-        label: '10-Key Multi-Channel Wireless Remote',
-        detail: 'Controls individual channels or master all-window switching. Ships without the CR2032 3V coin battery per international air-freight rules.',
-      },
-      {
-        label: 'Wiring Harness & Dimension Verification',
-        detail: 'Pre-terminated power and busbar leads packaged in shockproof export cartons. Note: 100 cm equals 39.37 inches (corrected from older upstream print errors).',
-      },
-    ],
+    eyebrow: 'MODEL-D · REMOTE CONTROL WINDOW TINT',
+    shortLead: '1 control box per window + 10-key remote. Switch each window alone or all at once.',
+    heroSpecs: ['100 × 50 cm / Sheet', '2-Door or 4-Door', '10-Key Remote', '0.45 mm Dry-Fit'],
+    summaryTitle: 'Why pick the MODEL-D Independent Control Kit?',
+    summaryText:
+      'MODEL-D gives each window its own DC 12V to AC 60V control box paired to a 10-key wireless remote. Rear passengers can switch any single glass clear or frosted without changing the other windows. Factory-direct pricing is sent by email.',
     toneImageMap: {
       'Light Black': withBase('/images/clean-v3/indep-grey.jpg'),
       White: withBase('/images/clean-v3/indep-white.jpg'),
       'Deep Black': withBase('/images/clean-v3/indep-black.jpg'),
     },
-    video: {
-      title: '1080P Wireless Remote Switching on Real Glass',
-      caption: 'Unedited vertical close-up demonstrating handheld wireless remote toggling on real PDLC smart film.',
+    videoMeta: {
+      title: '1080P Wireless Remote Switching Demo',
+      caption: 'Real glass toggling clear and frosted using the wireless remote.',
       src: '/videos/demo-v2/reel-02-remote-hd.mp4',
       poster: '/images/demo-v2/poster-reel-02.jpg',
-      bullets: [
-        'Power ON switches film to clear visibility; Power OFF returns to frosted privacy.',
-        'Install a locally sourced CR2032 3V coin battery before pairing the 10-key remote.',
-        'Verify switching continuity on a 12V bench before final edge sealing.',
-      ],
     },
+    mediaWall: [
+      {
+        kicker: 'Remote Demo Video',
+        title: '1080P Handheld Remote Toggle',
+        caption: 'Instant clear-to-frosted switch on real car glass.',
+        img: '/images/demo-v2/poster-reel-02.jpg',
+        video: '/videos/demo-v2/reel-02-remote-hd.mp4',
+      },
+      {
+        kicker: 'In The Box',
+        title: '0.45 mm Full Hardware Flatlay',
+        caption: 'Film sheets, individual boxes, harnesses & remote.',
+        img: '/images/demo-v2/kit-flatlay.jpg',
+      },
+      {
+        kicker: 'Direct Packing',
+        title: 'Shockproof Roll & Box Dispatch',
+        caption: 'Foam-protected rolls + boxed controllers ready to ship.',
+        img: '/images/factory/dispatch-shockproof-kits.jpg',
+      },
+      {
+        kicker: 'Air-Freight Note',
+        title: 'Local CR2032 Battery Needed',
+        caption: 'Remotes ship without coin batteries per airline rules.',
+        img: '/images/demo-v2/remote-cr2032.jpg',
+      },
+    ],
     faqs: [
       {
-        q: 'How do I get factory-direct pricing for the MODEL-D Independent Control Kit?',
-        a: 'Public prices are hidden to protect our partner tint shops and distributors. Select your tone, window set, and order tier above, then submit your business email to receive the current direct-from-line price sheet.',
+        q: 'How is MODEL-D different from the Synchronous (1-to-4) kit?',
+        a: 'MODEL-D puts 1 control box on each window with a 10-key remote so you can toggle each window alone or together. Synchronous uses 1 central box and a 3-key remote to switch all windows at once.',
       },
       {
-        q: 'What is the practical difference between MODEL-D Independent Control and the 1-to-4 Synchronous Kit?',
-        a: 'MODEL-D provides one dedicated DC 12V to AC 60V controller per window plus a 10-key remote so each pane can be switched independently or together. The Synchronous Kit uses a single centralized 1-to-4 power box and a 3-key remote to switch all connected panes simultaneously with faster shop wiring.',
+        q: 'How do I get factory-direct pricing?',
+        a: 'Public prices are hidden to protect shop margins. Pick your color, 2-door or 4-door set, and volume tier above, then leave your email to get the factory price list.',
       },
       {
-        q: 'Why does the TSCDRIVE spec sheet say 19.69 × 39.37 inches instead of 19.69 × 19.69 inches?',
-        a: 'Some upstream graphics mistakenly printed 100 cm as 19.69 inches. 100 cm equals 39.37 inches, so each side-window sheet measures 50 × 100 cm (19.69 × 39.37 in). Always measure your target glass before ordering.',
+        q: 'Is the CR2032 remote battery included?',
+        a: 'No. Airline safety rules require removing lithium coin batteries before shipping. Add a local CR2032 3V battery before pairing.',
       },
       {
-        q: 'Is the CR2032 battery included with the 10-key wireless remote?',
-        a: 'No. International air-freight safety regulations require removing lithium coin cells before dispatch. Install a standard local CR2032 3V battery before pairing and testing.',
+        q: 'Can I install this wet with soapy water?',
+        a: 'No. Always install completely dry on clean glass at 10°C–35°C, leave a 2–3 mm edge gap, and seal exposed edges with neutral silicone.',
       },
       {
-        q: 'Can I apply soapy water when installing the MODEL-D film like traditional window tint?',
-        a: 'No. Automotive PDLC smart film must be installed dry-fit only onto clean, dry glass at 10°C–35°C. Moisture can damage the conductive ITO layer and copper busbar. Leave a 2–3 mm perimeter gap and seal exposed edges with neutral-cure silicone.',
-      },
-      {
-        q: 'Can the 4-Door MODEL-D kit be installed on front driving side windows?',
-        a: 'TSCDRIVE does not make universal legality or driving-visibility claims. Prioritize rear side privacy windows, VIP partitions, and parked privacy, and always verify local jurisdiction VLT and visibility laws before applying any film to required driver-vision glazing.',
+        q: 'Why are VLT and haze marked Pending?',
+        a: 'We only publish numbers after real meter testing. Request a 3-color sample pack to test the look yourself.',
       },
     ],
   },
   'synchronous-control-kit': {
-    eyebrow: '1-TO-4 SYNCHRONOUS KIT · FACTORY-DIRECT SUPPLY',
-    heroSpecs: [
-      'Centralized 1-to-4 Power Box',
-      'Streamlined 3-Key Remote',
-      '50 × 100 cm (19.69 × 39.37 in)',
-      '0.45 mm Dry-Fit PDLC',
-    ],
-    capsuleTitle: 'When shops choose the 1-to-4 Synchronous Control Kit',
-    capsuleAnswer:
-      'Choose the TSCDRIVE Synchronous Control Kit when builds call for unified one-button switching across 2 or 4 windows with faster shop bay wiring. One centralized DC 10V–18V to AC 60V power box drives all connected sheets together via a 3-key wireless remote—available at factory-direct pricing by email inquiry.',
-    capsuleTags: [
-      { label: 'Sheet Size', value: '50 × 100 cm (19.69 × 39.37 in)' },
-      { label: 'Architecture', value: '1 Centralized 1-to-4 Controller + 3-Key Remote' },
-      { label: 'Pricing Policy', value: 'Factory-Direct Quote via Email' },
-    ],
-    boxBreakdown: [
-      {
-        label: 'PDLC Smart Film Sheets (2 or 4 pcs)',
-        detail: '50 × 100 cm (19.69 × 39.37 in) sheets, 0.45 mm dry-fit adhesive stack.',
-      },
-      {
-        label: 'Centralized 1-to-4 Drive Box',
-        detail: 'Single power supply rated DC 10V–18V input to AC 60V output, reducing distributed mounting time.',
-      },
-      {
-        label: '3-Key Wireless Remote & Extension Harnesses',
-        detail: 'Unified all-on / all-off switching; ships without CR2032 battery per air-freight rules.',
-      },
-    ],
+    eyebrow: '1-TO-4 SYNCHRONOUS KIT · ADJUSTABLE WINDOW TINT',
+    shortLead: '1 central 1-to-4 control box + 3-key remote. Faster shop install with one-button switching.',
+    heroSpecs: ['100 × 50 cm / Sheet', '1-to-4 Central Box', '3-Key Remote', '0.45 mm Dry-Fit'],
+    summaryTitle: 'When should shops pick the Synchronous (1-to-4) Kit?',
+    summaryText:
+      'Pick the Synchronous Control Kit when you want one button to switch 2 or 4 windows together with simpler wiring. One DC 10V–18V to AC 60V central power box drives all connected sheets, cutting shop bay mounting time.',
     toneImageMap: {
       'Light Black': withBase('/images/clean-v3/sync-grey.jpg'),
       White: withBase('/images/clean-v3/sync-white.jpg'),
       'Deep Black': withBase('/images/clean-v3/sync-black.jpg'),
     },
-    faqs: [
+    videoMeta: {
+      title: '3-Tone Synchronous Glass Switching Comparison',
+      caption: 'White, Grey, and Black smart film switching together on 12V bench power.',
+      src: '/videos/demo-v2/demo-3tone-compare.mp4',
+      poster: '/images/demo-v2/poster-3tone.jpg',
+    },
+    mediaWall: [
       {
-        q: 'Can the Synchronous Kit control each window individually?',
-        a: 'No. All windows wired to the centralized 1-to-4 box switch together. For per-window independent switching, choose the MODEL-D Independent Control Kit.',
+        kicker: '3-Tone Demo Video',
+        title: 'White · Grey · Black Live Switch',
+        caption: 'Compare all 3 tones toggling simultaneously on 12V.',
+        img: '/images/demo-v2/poster-3tone.jpg',
+        video: '/videos/demo-v2/demo-3tone-compare.mp4',
       },
       {
-        q: 'How do I receive wholesale or sample pricing?',
-        a: 'Public prices are hidden to protect shop margins. Click any quote button and leave your email to receive the factory-direct price sheet.',
+        kicker: 'Install Video',
+        title: 'Dry-Fit Glass Application',
+        caption: 'Step-by-step dry install without soapy water.',
+        img: '/images/demo-v2/poster-install-dryfit.jpg',
+        video: '/videos/demo-v2/install-dryfit-full.mp4',
+      },
+      {
+        kicker: 'Direct Packing',
+        title: 'Shockproof Roll & Box Dispatch',
+        caption: 'Insulated rolls packed with matched 1-to-4 box & remote.',
+        img: '/images/factory/dispatch-shockproof-kits.jpg',
+      },
+      {
+        kicker: 'Air-Freight Note',
+        title: 'Local CR2032 Battery Needed',
+        caption: 'Add a standard local CR2032 3V coin cell before pairing.',
+        img: '/images/demo-v2/remote-cr2032.jpg',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can the Synchronous Kit switch one window at a time?',
+        a: 'No. All windows wired to the 1-to-4 box switch together. For separate window control, pick the MODEL-D Independent Kit.',
+      },
+      {
+        q: 'How do I get sample or wholesale pricing?',
+        a: 'Pick your color, door set, and order tier above, then leave your email to receive our factory-direct price sheet.',
       },
       {
         q: 'Is wet installation allowed?',
-        a: 'No. Dry-fit only at 10°C–35°C with a 2–3 mm edge clearance sealed using neutral-cure silicone.',
+        a: 'No. Install dry only at 10°C–35°C, leave a 2–3 mm gap, and seal edges with neutral-cure silicone.',
+      },
+      {
+        q: 'Does the 3-key remote come with a battery?',
+        a: 'No. International air shipping excludes CR2032 3V coin batteries.',
       },
     ],
   },
   'large-format-rear-roof-kit': {
-    eyebrow: '75 × 150 CM LARGE-FORMAT ROOF & REAR KIT · FACTORY-DIRECT',
-    heroSpecs: [
-      '75 × 150 cm (29.53 × 59.06 in)',
-      'Single-Zone DC 12V to AC 60V Box',
-      'Panoramic Roofs & Van Partitions',
-      '0.45 mm Dry-Fit PDLC',
-    ],
-    capsuleTitle: 'What the 75 × 150 cm Large-Format Kit is built for',
-    capsuleAnswer:
-      'The TSCDRIVE Large-Format Kit supplies a single oversized 75 × 150 cm (29.53 × 59.06 in) PDLC smart film sheet with a dedicated single-zone DC 12V-to-AC 60V controller and 3-key remote. It is purpose-sized for fixed panoramic sunroofs, rear windshields, and luxury van cabin partitions without splicing smaller sheets.',
-    capsuleTags: [
-      { label: 'Sheet Size', value: '75 × 150 cm (29.53 × 59.06 in)' },
-      { label: 'Priority Zone', value: 'Fixed Panoramic Roofs & Interior Partitions' },
-      { label: 'Pricing Policy', value: 'Factory-Direct Quote via Email' },
-    ],
-    boxBreakdown: [
-      {
-        label: 'Oversized PDLC Sheet (1 pc)',
-        detail: '75 × 150 cm (29.53 × 59.06 in), 0.45 mm thickness, trimmable on non-busbar sides with 2–3 mm edge clearance.',
-      },
-      {
-        label: 'Single-Zone Controller Box',
-        detail: 'Dedicated DC 12V to AC 60V drive box sized for the large-format sheet.',
-      },
-      {
-        label: '3-Key Wireless Remote & Extension Leads',
-        detail: 'Wireless toggle remote (CR2032 battery not included for air-freight) plus power and extension leads.',
-      },
-    ],
+    eyebrow: '150 × 75 CM LARGE-FORMAT ROOF & REAR KIT',
+    shortLead: '1 oversized 150 × 75 cm sheet + single control box for panoramic roofs, rear glass & van dividers.',
+    heroSpecs: ['150 × 75 cm (59.06 × 29.53 in)', 'Single-Zone Box', '3-Key Remote', '0.45 mm Dry-Fit'],
+    summaryTitle: 'What is the 150 × 75 cm Roof & Rear Kit made for?',
+    summaryText:
+      'This kit gives you one large 150 × 75 cm sheet with a dedicated DC 12V to AC 60V control box and 3-key remote. It covers fixed panoramic sunroofs, rear windshields, and luxury van partitions in one piece with no seams.',
     toneImageMap: {
       'Light Black': withBase('/images/clean-v3/rear-grey.jpg'),
       White: withBase('/images/clean-v3/rear-white.jpg'),
       'Deep Black': withBase('/images/clean-v3/rear-black.jpg'),
     },
+    videoMeta: {
+      title: 'Real Car Sunroof & Cabin Smart Film Switch',
+      caption: 'Installed sedan switching overhead roof glass and cabin windows by remote.',
+      src: '/videos/demo-v2/reel-01-car-sunroof.mp4',
+      poster: '/images/demo-v2/poster-reel-01.jpg',
+    },
+    mediaWall: [
+      {
+        kicker: 'Real Car Video',
+        title: 'Panoramic Sunroof Remote Switch',
+        caption: 'Real vehicle toggling roof glass clear and frosted.',
+        img: '/images/demo-v2/poster-reel-01.jpg',
+        video: '/videos/demo-v2/reel-01-car-sunroof.mp4',
+      },
+      {
+        kicker: 'Power ON / OFF',
+        title: 'Handheld Clear vs. Frosted View',
+        caption: 'See instant state change on a full sheet.',
+        img: '/images/demo-v2/real-handheld.jpg',
+      },
+      {
+        kicker: 'Electrode Detail',
+        title: '0.45 mm Copper Busbar Edge',
+        caption: 'Trim non-busbar sides only; keep 2–3 mm edge gap.',
+        img: '/images/demo-v2/real-busbar.jpg',
+      },
+      {
+        kicker: 'Direct Packing',
+        title: 'Foam-Protected Roll Dispatch',
+        caption: 'Ships rolled in shockproof sleeves with control box.',
+        img: '/images/factory/dispatch-shockproof-kits.jpg',
+      },
+    ],
     faqs: [
       {
-        q: 'Will 75 × 150 cm cover every panoramic glass roof in one piece?',
-        a: 'No single sheet fits every vehicle roof. Measure the interior clear glass dimensions before ordering; oversized dual-pane roofs may require measuring each section separately.',
+        q: 'Will 150 × 75 cm fit every panoramic sunroof?',
+        a: 'Always measure your inside clear glass width and length first. For larger or dual-pane roofs, send your measurements by email for custom sizing.',
       },
       {
-        q: 'Why is the panoramic roof recommended as the top priority zone?',
-        a: 'Fixed glass roofs have no window-regulator edge friction and sit outside primary forward driving sightlines, reducing mechanical wear and visibility compliance concerns.',
+        q: 'Why start with a panoramic roof or van divider?',
+        a: 'Fixed glass has no moving window tracks and sits outside front driving sightlines, making it the cleanest and lowest-risk place to install.',
       },
       {
-        q: 'How do I request factory-direct pricing for this kit?',
-        a: 'Select your preferred tone and supply tier above, then leave your email via the quote desk to receive direct-from-line pricing and air-freight options.',
+        q: 'Are heat and VLT numbers tested yet?',
+        a: 'Not yet—optical VLT, haze, UVR, and TSER remain marked Pending until controlled lab tests are published.',
+      },
+      {
+        q: 'How do I get factory pricing?',
+        a: 'Pick your color and order tier above, then leave your email to get direct-from-line pricing.',
       },
     ],
   },
 };
 
 const activeProfile: ProductProfile = profiles[data.slug] ?? {
-  eyebrow: `SPECIFICATION SHEET · ${data.id}`,
-  heroSpecs: ['DC 12V to AC 60V', '0.45 mm PDLC', 'Dry-Fit Only', '3 Film Tones'],
-  capsuleTitle: `Key engineering facts for ${data.title}`,
-  capsuleAnswer: data.description,
-  capsuleTags: [
-    { label: 'Record ID', value: data.id },
-    { label: 'Pricing Policy', value: 'Factory-Direct Quote via Email' },
-  ],
-  boxBreakdown: [],
+  eyebrow: `KIT SPEC · ${data.id}`,
+  shortLead: data.description,
+  heroSpecs: ['DC 12V to AC 60V', '0.45 mm PDLC', 'Dry-Fit Only', '3 Colors'],
+  summaryTitle: `Overview of ${data.title}`,
+  summaryText: data.description,
   toneImageMap: {},
+  mediaWall: [],
   faqs: [
     {
-      q: 'Are optical specifications verified on this fixture?',
-      a: 'Unverified optical metrics remain explicitly marked pending measurement until controlled lab testing is complete.',
+      q: 'Are optical specs verified on this fixture?',
+      a: 'Unverified optical metrics stay marked Pending until controlled meter testing is complete.',
     },
   ],
 };
@@ -257,9 +272,7 @@ const deriveDoorGroup = (variantId: string, control: string): string => {
   if (/4D|4-Window|4-Door/i.test(`${variantId} ${control}`)) return '4-Door';
   return 'Single Sheet';
 };
-const doorGroups = Array.from(
-  new Set(data.variants.map((v) => deriveDoorGroup(v.id, v.control)))
-);
+const doorGroups = Array.from(new Set(data.variants.map((v) => deriveDoorGroup(v.id, v.control))));
 
 const variantLookup = data.variants.map((v) => ({
   id: v.id,
@@ -301,7 +314,7 @@ const jsonLd = wrapGraph([
     description: data.description,
     pathname,
     imagePath: primaryImage,
-    dateModified: data.updatedAt ?? data.publishedAt ?? '2026-12-20',
+    dateModified: data.updatedAt ?? data.publishedAt ?? '2026-12-28',
   }),
   buildBreadcrumbSchema(
     [
@@ -319,12 +332,12 @@ const jsonLd = wrapGraph([
     images: data.images.length > 0 ? data.images : [primaryImage],
     properties: verifiedProps,
   }),
-  activeProfile.video
+  activeProfile.videoMeta
     ? buildVideoSchema({
-        name: activeProfile.video.title,
-        description: activeProfile.video.caption,
-        thumbnailPath: activeProfile.video.poster,
-        contentPath: activeProfile.video.src,
+        name: activeProfile.videoMeta.title,
+        description: activeProfile.videoMeta.caption,
+        thumbnailPath: activeProfile.videoMeta.poster,
+        contentPath: activeProfile.videoMeta.src,
       })
     : null,
   activeProfile.faqs.length > 0 ? buildFaqSchema(activeProfile.faqs, pathname) : null,
@@ -344,8 +357,8 @@ const jsonLd = wrapGraph([
   jsonLd={jsonLd}
   lang={data.language}
 >
-  <!-- S1: Dark Architectural Hero -->
-  <section class="hub-hero">
+  <!-- Compact Dark Hero -->
+  <section class="hub-hero" style="padding: 4rem 0 3.25rem;">
     <div class="hub-hero-bg" aria-hidden="true">
       <img src={withBase('/images/demo-v2/hero-privacy.jpg')} alt="" />
       <div class="hub-hero-scrim"></div>
@@ -358,54 +371,52 @@ const jsonLd = wrapGraph([
         <span>/</span>
         <span aria-current="page">{data.title}</span>
       </nav>
-
       <p class="ed-kicker ed-kicker-dark">
-        {data.status === 'test' ? 'TEST RECORD · ' : ''}{activeProfile.eyebrow} · {data.id}
+        {data.status === 'test' ? 'TEST RECORD · ' : ''}{activeProfile.eyebrow}
       </p>
       <h1>{data.title}</h1>
-      <p class="lead">{data.tagline ?? data.description}</p>
+      <p class="lead" style="margin-bottom: 1.15rem;">{activeProfile.shortLead}</p>
 
-      <div class="ed-hero-specs">
+      <div class="ed-hero-specs" style="margin: 1rem 0 1.35rem;">
         {activeProfile.heroSpecs.map((spec) => (
           <span>{spec}</span>
         ))}
       </div>
 
       <div class="actions">
-        <a class="btn btn-primary" href="#configure-kit">Configure &amp; Request Factory Price</a>
-        <a class="btn btn-glass" href="#technical-specs">Specification Ledger</a>
-        <a class="btn btn-glass" href={withBase('/installation/')}>Dry-Fit SOP</a>
+        <a class="btn btn-primary" href="#configure-kit">Pick Options &amp; Get Price</a>
+        <a class="btn btn-glass" href="#kit-media">Watch Real Footage</a>
+        <a class="btn btn-glass" href="#technical-specs">Specs</a>
       </div>
     </div>
   </section>
 
-  <!-- S2: Paper — Clean Hardware Gallery + Industrial Configurator + Specification Brief -->
-  <section class="section surface-paper" id="configure-kit">
+  <!-- Gallery + Clean Configurator + Short Summary -->
+  <section class="section surface-paper" id="configure-kit" style="padding: 3.75rem 0;">
     <div class="container">
       {data.status === 'test' && (
-        <div class="ed-notice-line" style="margin-bottom: 1.75rem;">
-          <strong>Local Test Fixture:</strong> This record validates Astro product routing. Optical
-          specs, pricing, certifications, and vehicle fitment remain unverified.
+        <div class="ed-notice-line" style="margin-bottom: 1.5rem;">
+          <strong>Local Test Fixture:</strong> Used only for local build checks.
         </div>
       )}
 
       {galleryImages.length > 0 && (
-        <div class="prod-gallery-grid" data-prod-gallery style="margin-bottom: 3rem;">
+        <div class="prod-gallery-grid" data-prod-gallery style="margin-bottom: 2.5rem;">
           <div>
             <div class="prod-main-box">
               <img
                 src={galleryImages[0]}
-                alt={`${data.title} clean hardware layout`}
+                alt={`${data.title} hardware kit`}
                 data-prod-main-img
               />
             </div>
-            <div class="prod-thumbs" style="margin-top: 0.75rem;">
+            <div class="prod-thumbs" style="margin-top: 0.7rem;">
               {galleryImages.map((imgSrc, idx) => (
                 <button
                   type="button"
                   class:list={['prod-thumb-btn', idx === 0 && 'is-active']}
                   data-prod-thumb={imgSrc}
-                  aria-label={`View product image ${idx + 1}`}
+                  aria-label={`View image ${idx + 1}`}
                 >
                   <img src={imgSrc} alt={`${data.title} view ${idx + 1}`} decoding="async" />
                 </button>
@@ -423,13 +434,13 @@ const jsonLd = wrapGraph([
             data-tone-images-json={JSON.stringify(activeProfile.toneImageMap)}
           >
             <div>
-              <p class="ed-kicker" style="margin-bottom: 0.3rem;">SPECIFICATION CONFIGURATOR</p>
-              <h2 style="margin: 0; font-size: 1.38rem;">Select tone, coverage &amp; supply tier</h2>
+              <p class="ed-kicker" style="margin-bottom: 0.25rem;">CONFIGURE KIT</p>
+              <h2 style="margin: 0; font-size: 1.32rem;">Pick Color, Set &amp; Order Tier</h2>
             </div>
 
             {tones.length > 0 && (
               <div>
-                <p class="config-group-label">1. Film Tone</p>
+                <p class="config-group-label">1. Film Color</p>
                 <div class="config-options">
                   {tones.map((tone, idx) => (
                     <button
@@ -448,7 +459,7 @@ const jsonLd = wrapGraph([
 
             {doorGroups.length > 0 && (
               <div>
-                <p class="config-group-label">2. Window Coverage Set</p>
+                <p class="config-group-label">2. Coverage Set</p>
                 <div class="config-options">
                   {doorGroups.map((door, idx) => (
                     <button
@@ -465,10 +476,10 @@ const jsonLd = wrapGraph([
             )}
 
             <div>
-              <p class="config-group-label">3. Order Volume Tier</p>
+              <p class="config-group-label">3. Volume Tier</p>
               <div class="config-options">
                 <button type="button" class="config-btn is-active" data-select-tier="sample-1-kit" aria-pressed="true">
-                  Evaluation Sample
+                  Sample (1 Kit)
                 </button>
                 <button type="button" class="config-btn" data-select-tier="shop-wholesale" aria-pressed="false">
                   Shop Wholesale
@@ -481,256 +492,181 @@ const jsonLd = wrapGraph([
 
             <div class="sku-readout">
               <div>
-                <span class="ed-mono-note" style="display: block;">Configured SKU</span>
+                <span class="ed-mono-note" style="display: block;">SKU</span>
                 <strong class="ed-mono-cell" data-sku-code>{defaultVariant.sku}</strong>
               </div>
               <div>
-                <span class="ed-mono-note" style="display: block;">Factory-Direct Pricing</span>
-                <strong>Sent via Email Inquiry</strong>
+                <span class="ed-mono-note" style="display: block;">Factory Price</span>
+                <strong>Sent by Email</strong>
               </div>
             </div>
 
-            <div class="actions" style="margin-top: 0;">
-              <a
-                class="btn btn-primary"
-                style="flex: 1; justify-content: center;"
-                data-config-cta
-                href={`${withBase('/contact/')}?intent=quote&tier=sample-1-kit&kit=${encodeURIComponent(data.slug)}&tone=${encodeURIComponent(toneParamSlug(defaultVariant.color))}&doors=${encodeURIComponent(defaultVariant.doors.toLowerCase().replace(/\s+/g, '-'))}&source=${encodeURIComponent(pathname)}`}
-              >
-                Leave Email for Factory Price Sheet
-              </a>
-            </div>
+            <a
+              class="btn btn-primary"
+              style="width: 100%;"
+              data-config-cta
+              href={`${withBase('/contact/')}?intent=sample-kit&tier=sample-1-kit&kit=${encodeURIComponent(data.slug)}&tone=${encodeURIComponent(toneParamSlug(defaultVariant.color))}&doors=${encodeURIComponent(defaultVariant.doors.toLowerCase().replace(/\s+/g, '-'))}&source=${encodeURIComponent(pathname)}`}
+            >
+              Email for Factory Price Sheet
+            </a>
 
-            <div class="ed-notice-line">
-              <strong>Shipping &amp; Optical Notice:</strong> Wireless remotes ship without <code>CR2032</code> 3V
-              coin batteries per international air-freight rules. Optical VLT and haze values
-              remain <em>Pending measurement</em> until controlled laboratory verification is published.
-            </div>
+            <p class="ed-mono-note" style="margin: 0; line-height: 1.55;">
+              Note: Remotes ship without CR2032 batteries per air-freight rules. Optical VLT &amp; haze
+              remain Pending meter testing.
+            </p>
           </div>
         </div>
       )}
 
-      <AnswerCapsule
-        eyebrow="ARCHITECTURE OVERVIEW"
-        heading={activeProfile.capsuleTitle}
-        answer={activeProfile.capsuleAnswer}
-        verifiedDate={data.updatedAt ?? data.publishedAt ?? '2026-12-20'}
-        scope="Hardware counts, corrected sheet dimensions, and DC 12V to AC 60V drive architecture verified on physical sample kits."
-        tags={activeProfile.capsuleTags}
-      />
+      <div class="ed-brief" data-geo-capsule>
+        <div class="ed-brief-main">
+          <p class="ed-kicker">KIT SUMMARY</p>
+          <h2 class="ed-brief-title">{activeProfile.summaryTitle}</h2>
+          <p class="ed-brief-body">{activeProfile.summaryText}</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- S3: White — Ruled Hardware Breakdown + Click-to-Play Visual Proof -->
-  {activeProfile.boxBreakdown.length > 0 && (
-    <section class="section surface-white">
+  <!-- Visual Proof & Box Media Wall (4 Clean Photos/Videos) -->
+  {activeProfile.mediaWall.length > 0 && (
+    <section class="section surface-white" id="kit-media" style="padding: 3.75rem 0;">
       <div class="container">
-        <p class="ed-kicker">INCLUDED HARDWARE &amp; REAL FOOTAGE</p>
-        <h2>What ships inside every direct-from-line carton</h2>
-
-        <div class="dual-split" style="margin-top: 1.75rem;">
-          <div class="ed-timeline">
-            {activeProfile.boxBreakdown.map((item, idx) => (
-              <div class="ed-timeline-row">
-                <span class="ed-step-index">0{idx + 1}</span>
-                <div>
-                  <h3>{item.label}</h3>
-                  <p>{item.detail}</p>
-                </div>
-              </div>
-            ))}
+        <div class="ed-ledger-head" style="margin-bottom: 1.65rem;">
+          <div>
+            <p class="ed-kicker">REAL FOOTAGE &amp; HARDWARE</p>
+            <h2 style="margin: 0;">See It Switch &amp; What Ships in the Box</h2>
           </div>
+          <a href={withBase('/installation/')} class="ed-text-link">Watch Install Tutorials</a>
+        </div>
 
-          <div style="display: grid; gap: 1.5rem;">
-            {activeProfile.video ? (
-              <EvidenceMediaCard
-                kicker="1080P Workshop Footage"
-                title={activeProfile.video.title}
-                caption={activeProfile.video.caption}
-                img={activeProfile.video.poster}
-                video={activeProfile.video.src}
-                bullets={activeProfile.video.bullets}
-                aspect="landscape"
-              />
-            ) : (
-              <EvidenceMediaCard
-                kicker="Hardware Flatlay"
-                title="0.45 mm Kit Hardware & Busbar Leads"
-                caption="Complete physical kit layout showing film sheets, drive controller, harness, and wireless remote."
-                img="/images/demo-v2/kit-flatlay.jpg"
-                alt="Complete TSCDRIVE 0.45 mm automotive PDLC smart film kit flatlay"
-                bullets={[
-                  'Verified 0.45 mm film thickness with copper busbar leads.',
-                  'Dry-fit self-adhesive stack with zero soapy water required.',
-                ]}
-              />
-            )}
-
-            <div class="grid grid-2" style="gap: 1.25rem;">
-              <EvidenceMediaCard
-                kicker="Direct Export Packing"
-                title="Shockproof Roll & Box Dispatch"
-                caption="Film rolls ship in insulated sleeves alongside boxed controllers and 10-key remotes."
-                img="/images/factory/dispatch-shockproof-kits.jpg"
-                alt="Shockproof insulated smart film rolls and boxed controllers prepared for direct export"
-                aspect="square"
-              />
-              <EvidenceMediaCard
-                kicker="Air-Freight Disclosure"
-                title="CR2032 Remote Battery Note"
-                caption="Remotes use one standard CR2032 3V coin cell sourced locally after delivery."
-                img="/images/demo-v2/remote-cr2032.jpg"
-                alt="Wireless remote CR2032 coin battery compartment notice"
-                aspect="square"
-              />
-            </div>
-          </div>
+        <div class="grid grid-2" style="gap: 1.75rem;">
+          {activeProfile.mediaWall.map((tile) => (
+            <EvidenceMediaCard
+              kicker={tile.kicker}
+              title={tile.title}
+              caption={tile.caption}
+              img={tile.img}
+              video={tile.video}
+              aspect="landscape"
+            />
+          ))}
         </div>
       </div>
     </section>
   )}
 
-  <!-- S4: Paper — Verified vs Pending Spec Ledger + Complete SKU Table + Lineup Comparison -->
-  <section class="section surface-paper" id="technical-specs">
+  <!-- Verified vs Pending Specs + Compact 3-Kit Comparison -->
+  <section class="section surface-paper" id="technical-specs" style="padding: 3.75rem 0;">
     <div class="container">
       {data.specifications.length > 0 && (
-        <div style="margin-bottom: 3.25rem;">
-          <SpecStatusTable specs={data.specifications} />
+        <div style="margin-bottom: 3rem;">
+          <SpecStatusTable
+            specs={data.specifications}
+            eyebrow="SPECIFICATIONS"
+            heading="Verified Hardware Specs vs. Pending Lab Tests"
+            intro="Physical hardware specs are checked on real kits. Optical VLT, haze, and heat values stay marked Pending until lab tests are complete."
+          />
         </div>
       )}
 
-      {data.variants.length > 0 && (
-        <div style="margin-bottom: 3.25rem;">
-          <p class="ed-kicker">SKU REFERENCE</p>
-          <h2>Configuration Variants ({data.variants.length})</h2>
-          <div class="table-wrap ed-table" style="margin-top: 1rem;">
-            <table>
-              <thead>
-                <tr>
-                  <th>SKU</th>
-                  <th>Film Tone</th>
-                  <th>Control Architecture</th>
-                  <th>Pricing</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.variants.map((variant) => (
-                  <tr>
-                    <td class="ed-mono-cell"><strong>{variant.sku ?? variant.id}</strong></td>
-                    <td>{variant.color}</td>
-                    <td>{variant.control}</td>
-                    <td>Factory-direct quote via email</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      <div>
-        <p class="ed-kicker">LINEUP COMPARISON</p>
-        <h2>How this kit compares across the TSCDRIVE lineup</h2>
-        <div class="table-wrap ed-table" style="margin-top: 1rem;">
-          <table>
-            <thead>
-              <tr>
-                <th>Kit System</th>
-                <th>Verified Sheet Size</th>
-                <th>Controller &amp; Remote</th>
-                <th>Best Fit</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <a href={withBase('/products/independent-control-kit/')} class="ed-text-link">
-                    Independent Control (MODEL-D)
-                  </a>
-                </td>
-                <td class="ed-mono-cell">50 × 100 cm (2 or 4 sheets)</td>
-                <td>1 box per window + 10-key remote</td>
-                <td>Per-window VIP control &amp; custom luxury builds</td>
-              </tr>
-              <tr>
-                <td>
-                  <a href={withBase('/products/synchronous-control-kit/')} class="ed-text-link">
-                    Synchronous Control <span class="nowrap">(1-to-4)</span>
-                  </a>
-                </td>
-                <td class="ed-mono-cell">50 × 100 cm (2 or 4 sheets)</td>
-                <td>1 centralized <span class="nowrap">1-to-4</span> box + 3-key remote</td>
-                <td>Faster bay install &amp; unified switching</td>
-              </tr>
-              <tr>
-                <td>
-                  <a href={withBase('/products/large-format-rear-roof-kit/')} class="ed-text-link">
-                    Large-Format Rear &amp; Roof
-                  </a>
-                </td>
-                <td class="ed-mono-cell">75 × 150 cm (1 sheet)</td>
-                <td>Single-zone box + 3-key remote</td>
-                <td>Panoramic roofs, rear glass &amp; van partitions</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <p class="ed-kicker">COMPARE ALL 3 KITS</p>
+      <div class="table-wrap ed-table" style="margin-top: 0.75rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Kit</th>
+              <th>Sheet Size</th>
+              <th>Control Box &amp; Remote</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href={withBase('/products/independent-control-kit/')} class="ed-text-link">Independent (MODEL-D)</a></td>
+              <td class="ed-mono-cell">100 × 50 cm (2 or 4 sheets)</td>
+              <td>1 box per window + 10-key remote</td>
+              <td>Per-window VIP control</td>
+            </tr>
+            <tr>
+              <td><a href={withBase('/products/synchronous-control-kit/')} class="ed-text-link">Synchronous <span class="nowrap">(1-to-4)</span></a></td>
+              <td class="ed-mono-cell">100 × 50 cm (2 or 4 sheets)</td>
+              <td>1 central <span class="nowrap">1-to-4</span> box + 3-key remote</td>
+              <td>Faster shop install</td>
+            </tr>
+            <tr>
+              <td><a href={withBase('/products/large-format-rear-roof-kit/')} class="ed-text-link">Roof &amp; Rear (150 × 75)</a></td>
+              <td class="ed-mono-cell">150 × 75 cm (1 large sheet)</td>
+              <td>1 single-zone box + 3-key remote</td>
+              <td>Sunroofs, rear glass &amp; van dividers</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <!-- S5: White — Factory-Direct Line Proof + Zone Compliance + Engineering Notes -->
-  <section class="section surface-white">
+  <!-- Direct Line QC Proof + Compliance Strip + Collapsed FAQ -->
+  <section class="section surface-white" style="padding: 3.75rem 0;">
     <div class="container">
-      <div style="margin-bottom: 3.5rem;">
-        <FactoryLineProof />
-      </div>
-
-      <div style="margin-bottom: 3.5rem;">
-        <ZoneComplianceMap heading="Applicable Glass Zones & Legal Boundaries" />
+      <div class="grid grid-3" style="gap: 1.5rem; margin-bottom: 2.75rem;">
+        <EvidenceMediaCard
+          kicker="01 / Cleanroom"
+          title="Dust-Free Roll Cutting"
+          caption="Processed on cleanroom slitting machines."
+          img="/images/factory/roll-slitting-line.jpg"
+        />
+        <EvidenceMediaCard
+          kicker="02 / Power-On QC"
+          title="Pre-Shipment Test Rack"
+          caption="Checked under power before export packing."
+          img="/images/factory/poster-qc-burnin-test.jpg"
+          video="/videos/factory/qc-burnin-test.mp4"
+        />
+        <EvidenceMediaCard
+          kicker="03 / Safe Zones"
+          title="Sunroof & Partition First"
+          caption="Check local road laws before installing on front driving glass."
+          img="/images/demo-v2/hero-car.jpg"
+        />
       </div>
 
       <div class="ed-split-block">
         <div class="ed-split-left">
-          <p class="ed-kicker">ENGINEERING NOTES</p>
-          <h2>Shop Guidance &amp; Documentation</h2>
-          <div style="display: grid; gap: 0.15rem; margin-top: 1rem;">
+          <p class="ed-kicker">QUICK FAQ</p>
+          <h2 style="font-size: 1.5rem;">Common Kit Questions</h2>
+          <div style="display:grid;gap:0.2rem;margin-top:1rem;">
             <a class="ed-side-link" href={withBase('/products/')}>Compare All 3 Kits</a>
-            <a class="ed-side-link" href={withBase('/installation/')}>Full Dry-Fit &amp; Wiring SOP</a>
-            <a class="ed-side-link" href={withBase('/for-business/installer-program/')}>Tint Shop Supply Program</a>
+            <a class="ed-side-link" href={withBase('/installation/')}>Dry-Fit Install Guide</a>
+            <a class="ed-side-link" href={withBase('/for-business/installer-program/')}>Shop Partner Program</a>
           </div>
         </div>
-        <div class="ed-split-right prose">
-          <slot />
+        <div class="ed-split-right">
+          <div class="ed-faq-list">
+            {activeProfile.faqs.map((faq) => (
+              <details class="ed-faq-row">
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S6: Paper — Editorial FAQ -->
-  <section class="section surface-paper">
-    <div class="container">
-      <StructuredFaq
-        faqs={activeProfile.faqs}
-        eyebrow="PRODUCT QUESTIONS & ANSWERS"
-        heading={`Straight answers on ${data.title}`}
-      />
-    </div>
-  </section>
-
-  <!-- S7: Dark — Context-Aware Email Quote Strip -->
   <ContextualCta
-    eyebrow="FACTORY-DIRECT QUOTE BY EMAIL"
-    heading={`Request the factory-direct price sheet for ${data.title}`}
-    lead="Your selected tone, window coverage set, and supply tier pre-fill automatically so we can email exact direct-from-line pricing and air-freight options."
-    primaryLabel="Leave Email for Selected SKU Quote"
-    intent="quote"
+    eyebrow="FACTORY-DIRECT PRICE BY EMAIL"
+    heading={`Get factory pricing for ${data.title}`}
+    lead="Your color, coverage set, and order tier carry right into the email quote form."
+    primaryLabel="Leave Email for Selected SKU"
+    intent="sample-kit"
     tier="sample-1-kit"
     kit={data.slug}
     tone={toneParamSlug(defaultVariant.color)}
     doors={defaultVariant.doors.toLowerCase().replace(/\s+/g, '-')}
     source={pathname}
-    secondaryLabel="View Installer Program"
+    secondaryLabel="Shop Partner Program"
     secondaryHref="/for-business/installer-program/"
     ctaDataHook="product-bottom-cta"
   />

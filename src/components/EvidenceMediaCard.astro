@@ -10,6 +10,7 @@ export interface Props {
   kicker?: string;
   bullets?: string[];
   aspect?: 'landscape' | 'portrait' | 'square';
+  fit?: 'cover' | 'contain';
 }
 
 const {
@@ -21,17 +22,21 @@ const {
   kicker,
   bullets = [],
   aspect = 'landscape',
+  fit = 'cover',
 } = Astro.props;
 ---
 
 <figure class:list={['ed-media-item', `ed-aspect-${aspect}`]}>
-  <div class="ed-media-frame" data-click-video-frame={video ? withBase(video) : undefined}>
+  <div
+    class:list={['ed-media-frame', fit === 'contain' && 'ed-frame-contain']}
+    data-click-video-frame={video ? withBase(video) : undefined}
+  >
     <img
       src={withBase(img)}
       alt={alt}
       loading="lazy"
       decoding="async"
-      class="ed-media-img"
+      class:list={['ed-media-img', fit === 'contain' && 'ed-media-contain']}
     />
     {video && (
       <button

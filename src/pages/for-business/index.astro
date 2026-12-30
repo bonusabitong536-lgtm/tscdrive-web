@@ -1,6 +1,221 @@
 ---
-import HubPageShell from '../../components/HubPageShell.astro';
-import { HUBS } from '../../data/hubs';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EvidenceMediaCard from '../../components/EvidenceMediaCard.astro';
+import FactoryLineProof from '../../components/FactoryLineProof.astro';
+import FactoryTierStrip from '../../components/FactoryTierStrip.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
+import siteData from '../../data/site.json';
+import { isProductionBuild } from '../../lib/content';
+import { withBase } from '../../lib/url';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildServiceSchema,
+  buildVideoSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  wrapGraph,
+} from '../../lib/schema';
+
+const pathname = '/for-business/';
+const pageTitle = `Automotive Smart Film Supplier — Factory-Direct B2B | ${siteData.brandName}`;
+const pageDesc =
+  'Factory-direct automotive PDLC smart film supply for tint shops, PPF studios, wholesalers, and regional distributors. Leave your email for confidential factory pricing.';
+
+const pathways = [
+  {
+    kicker: '01 / Tint & PPF Shops',
+    title: 'Installer Program',
+    caption: 'Start with a 1-kit bench sample or 12V countertop display. No franchise fees.',
+    img: '/images/unique-v1/poster-showroom-display-wall.jpg',
+    href: '/for-business/installer-program/',
+    cta: 'Open Installer Program',
+  },
+  {
+    kicker: '02 / Multi-Kit Orders',
+    title: 'Wholesale & Bulk Supply',
+    caption: 'Mix 2-door, 4-door, and 150 × 75 cm kits in foam-protected export shipments.',
+    img: '/images/factory/dispatch-sealed-rolls.jpg',
+    href: '/for-business/wholesale/',
+    cta: 'Open Wholesale Supply',
+  },
+  {
+    kicker: '03 / Regional Partners',
+    title: 'Regional Distributors',
+    caption: 'Direct-from-line supply for North America, Middle East, and European trade buyers.',
+    img: '/images/factory/cleanroom-corridor.jpg',
+    href: '/for-business/distributors/',
+    cta: 'Open Distributor Program',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Why are B2B prices hidden on the site?',
+    a: 'We keep factory-direct prices private to protect partner tint shops and regional distributors. Leave your business email to receive the current price list.',
+  },
+  {
+    q: 'Can we order just 1 sample kit to test first?',
+    a: 'Yes. Most shops start with 1 full kit or a 3-color swatch pack and 12V demo glass before ordering bulk stock.',
+  },
+  {
+    q: 'Does TSCDRIVE claim to be an OEM factory?',
+    a: 'No. We supply directly from cleanroom PDLC processing and testing lines at direct-from-line prices, without making unverified OEM or factory-ownership claims.',
+  },
+  {
+    q: 'Are CR2032 remote batteries shipped in bulk orders?',
+    a: 'No. Airline safety rules require removing lithium coin batteries before air-freight dispatch.',
+  },
+];
+
+const jsonLd = wrapGraph([
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  buildWebPageSchema({
+    title: pageTitle,
+    description: pageDesc,
+    pathname,
+    imagePath: '/images/factory/dispatch-shockproof-kits.jpg',
+    dateModified: '2026-12-28',
+  }),
+  buildBreadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'For Business' }], pathname),
+  buildServiceSchema({
+    name: 'TSCDRIVE Factory-Direct B2B Automotive Smart Film Supply',
+    description: pageDesc,
+    pathname,
+    serviceType: 'Factory-Direct B2B Automotive PDLC Smart Film Supply',
+    audience: 'Window Tint Shops, Auto Detailing Studios, Wholesalers, Regional Distributors',
+  }),
+  buildVideoSchema({
+    name: 'TSCDRIVE Pre-Shipment Burn-In Testing Rack',
+    description: 'Powered voltage testing of automotive PDLC sheets prior to export packing.',
+    thumbnailPath: '/images/factory/poster-qc-burnin-test.jpg',
+    contentPath: '/videos/factory/qc-burnin-test.mp4',
+  }),
+  buildFaqSchema(faqs, pathname),
+]);
 ---
 
-<HubPageShell hub={HUBS['for-business']} />
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  pathname={pathname}
+  indexable={isProductionBuild()}
+  ogImage="/images/factory/dispatch-shockproof-kits.jpg"
+  ogImageAlt="TSCDRIVE factory-direct B2B automotive smart film kits and rolls"
+  jsonLd={jsonLd}
+>
+  <!-- Dark Hero -->
+  <section class="hub-hero" style="padding: 4.5rem 0 3.5rem;">
+    <div class="hub-hero-bg" aria-hidden="true">
+      <img src={withBase('/images/factory/roll-coating-machine.jpg')} alt="" />
+      <div class="hub-hero-scrim"></div>
+    </div>
+    <div class="container hub-hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span>/</span>
+        <span aria-current="page">For Business</span>
+      </nav>
+      <p class="ed-kicker ed-kicker-dark">B2B SUPPLY · AUTOMOTIVE SMART FILM SUPPLIER</p>
+      <h1>Factory-Direct Smart Film Supply for Shops &amp; Distributors</h1>
+      <p class="lead">
+        Direct from cleanroom cutting and power-on QC lines. Skip local reseller markups—leave your
+        email for confidential B2B pricing.
+      </p>
+      <div class="actions">
+        <a
+          class="btn btn-primary"
+          href={`${withBase('/contact/')}?intent=wholesale&tier=shop-wholesale&source=${encodeURIComponent(pathname)}`}
+        >
+          Email for B2B Price Sheet
+        </a>
+        <a class="btn btn-glass" href={withBase('/products/')}>See All 3 Kits</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 B2B Visual Pathways -->
+  <section class="section surface-paper" style="padding: 3.75rem 0;">
+    <div class="container">
+      <div class="ed-brief" data-geo-capsule style="margin-bottom: 2.75rem;">
+        <div class="ed-brief-main">
+          <p class="ed-kicker">B2B SUPPLY SUMMARY</p>
+          <h2 class="ed-brief-title">How TSCDRIVE supplies tint shops, wholesalers, and distributors</h2>
+          <p class="ed-brief-body">
+            TSCDRIVE ships 3 standard automotive PDLC smart film kits directly from cleanroom
+            processing and power-tested QC lines—covering 1-kit bench samples, mixed shop wholesale
+            orders, and bulk distributor packs. Public prices are hidden; leave your business email
+            for the factory price sheet.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-3" style="gap: 1.75rem;">
+        {pathways.map((item) => (
+          <article style="display:flex;flex-direction:column;">
+            <EvidenceMediaCard
+              kicker={item.kicker}
+              title={item.title}
+              caption={item.caption}
+              img={item.img}
+              aspect="landscape"
+            />
+            <div style="margin-top: 0.75rem; padding-top: 0.65rem; border-top: 1px solid #d4d7de;">
+              <a href={withBase(item.href)} class="ed-text-link">{item.cta}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Step Factory Line & QC Proof -->
+  <section class="section surface-white" style="padding: 3.75rem 0;">
+    <div class="container">
+      <FactoryLineProof
+        heading="Real Production Line, Power-On QC & Direct Export Packing"
+        intro="Every kit goes through dust-free roll cutting, copper busbar bonding, powered bench testing, and foam-protected packing before dispatch."
+      />
+    </div>
+  </section>
+
+  <!-- 3 Supply Tiers + Collapsed FAQ -->
+  <section class="section surface-paper" style="padding: 3.75rem 0;">
+    <div class="container">
+      <div style="margin-bottom: 3rem;">
+        <FactoryTierStrip source={pathname} />
+      </div>
+
+      <div class="ed-split-block">
+        <div class="ed-split-left">
+          <p class="ed-kicker">B2B FAQ</p>
+          <h2 style="font-size: 1.5rem;">Quick Trade Answers</h2>
+        </div>
+        <div class="ed-split-right">
+          <div class="ed-faq-list">
+            {faqs.map((faq) => (
+              <details class="ed-faq-row">
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContextualCta
+    eyebrow="CONFIDENTIAL B2B PRICING"
+    heading="Leave your email for our current factory-direct price list"
+    lead="Tell us whether you are a tint shop, wholesaler, or regional distributor so we send the right tier sheet."
+    primaryLabel="Request B2B Price Sheet"
+    intent="wholesale"
+    tier="shop-wholesale"
+    source={pathname}
+    secondaryLabel="View Installer Program"
+    secondaryHref="/for-business/installer-program/"
+  />
+</BaseLayout>

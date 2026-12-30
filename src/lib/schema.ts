@@ -66,10 +66,19 @@ export function buildOrganizationSchema(): Record<string, unknown> {
     '@type': 'Organization',
     '@id': `${base}/#organization`,
     name: siteData.brandName,
+    legalName: siteData.company.legalName,
     url: `${base}/`,
     description:
-      'Aftermarket automotive PDLC smart film supplier providing standardized kits, unwatermarked installation documentation, and B2B support for tint shops, van upfitters, and distributors.',
+      'Aftermarket automotive PDLC smart film supplier operated by Guangzhou Tianlang Car Accessories Co., Ltd., providing standardized kits, unwatermarked installation documentation, and B2B support for tint shops, van upfitters, and distributors.',
     logo: toAbsoluteAssetUrl('/images/demo-v2/hero-car.jpg'),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: siteData.company.streetAddress,
+      addressLocality: siteData.company.addressLocality,
+      addressRegion: siteData.company.addressRegion,
+      postalCode: siteData.company.postalCode,
+      addressCountry: siteData.company.addressCountry,
+    },
   };
 }
 

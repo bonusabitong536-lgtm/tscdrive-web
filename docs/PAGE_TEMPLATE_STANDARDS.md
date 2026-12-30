@@ -72,6 +72,7 @@
 - **表面色系**：`--bg-dark` (`#0d1016`)、`--bg-dark-2` (`#141923`)、`--bg-paper` (`#f5f4f0`)、`--bg-white` (`#ffffff`)；品牌强调色 `--accent` (`#2189f5`)；合规提示框 `--warn-bg` (`#fff8e6`) / `--warn-border` (`#f0c36d`)。
 - **明暗交替规则**：严禁连续 3 个 section 使用同一种背景色。标准节奏为 `Dark Hero → Paper（Answer Capsule / 概览）→ White（核心图文/交互/矩阵）→ Paper（工程边界 / FAQ）→ Dark（上下文转化 CTA）`；长页面可在中部插入 1 段 `Dark` 视频/实拍对比带制造视觉呼吸感。
 - **段落阅读红线**：除表格与列表外，任何连续散文段落不得超过 **3 行（约 45–60 英文词）**；超过则拆分为卡片、编号步骤、对照表或 `<details>` 折叠项。
+- **英文文案表达红线（Plain English，同步 `AGENTS.md` §1.6）**：所有页面方案说明、标题、卖点、图注与 CTA 一律采用**简洁易懂的日常英文短句**，避免生僻学术词和晦涩工程黑话（如不用 `optoelectronic`、`concealment`、`jurisdiction-scoped` 等），并优先以高清实拍图与视频表达。
 
 ### 2.2 媒体资产与 Core Web Vitals 性能预算
 

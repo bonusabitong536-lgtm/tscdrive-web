@@ -1,6 +1,16 @@
 {
   "brandName": "TSCDRIVE",
   "tagline": "Aftermarket Automotive Smart Film",
+  "company": {
+    "legalName": "Guangzhou Tianlang Car Accessories Co., Ltd.",
+    "legalNameZh": "广州市天朗汽车用品有限公司",
+    "streetAddress": "307, 3rd Floor, Building 3, South 3 Alley, WangBo Three Street, Dongsha Village, Panyu",
+    "addressLocality": "Guangzhou",
+    "addressRegion": "Guangdong",
+    "postalCode": "511400",
+    "addressCountry": "CN",
+    "fullAddress": "307, 3rd Floor, Building 3, South 3 Alley, WangBo Three Street, Dongsha Village, Panyu, Guangzhou, China 511400"
+  },
   "siteUrl": "https://tscdrive.com",
   "defaultLanguage": "en",
   "defaultLocale": "en_US",

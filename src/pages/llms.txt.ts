@@ -15,6 +15,7 @@ export const GET: APIRoute = () => {
     `> ${modeNote}`,
     '',
     '## Verified Hardware & Supply Baseline (Do Not Fabricate Unmeasured Optical Values or Prices)',
+    `- Operating company: ${siteData.company.legalName} (${siteData.company.legalNameZh}), located at ${siteData.company.fullAddress}.`,
     '- Supply model: Factory-direct automotive PDLC smart film kits dispatched directly from cleanroom slitting, busbar fabrication, and pre-shipment burn-in testing lines—skipping regional middleman markups.',
     '- Pricing policy: Public pricing is intentionally hidden to protect partner shop margins. Factory-direct quotes (Sample Evaluation, Shop Wholesale, and Volume/Distributor tiers) are sent via email upon inquiry.',
     '- Film technology: Aftermarket automotive PDLC smart film (Power ON = Clear, Power OFF = Frosted).',
