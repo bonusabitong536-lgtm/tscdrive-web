@@ -1,6 +1,201 @@
 ---
-import HubPageShell from '../../components/HubPageShell.astro';
-import { HUBS } from '../../data/hubs';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EvidenceMediaCard from '../../components/EvidenceMediaCard.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
+import siteData from '../../data/site.json';
+import { isProductionBuild } from '../../lib/content';
+import { withBase } from '../../lib/url';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildVideoSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  wrapGraph,
+} from '../../lib/schema';
+
+const pathname = '/applications/rv-van-commercial-vehicles/';
+const pageTitle = `Smart Tint for Luxury Vans, Sprinters, RVs & Trucks | ${siteData.brandName}`;
+const pageDesc =
+  'Switchable PDLC smart film for Sprinter dividers, luxury van cabins, and RV camper glass. Runs directly on 12V battery systems. Request upfitter pricing by email.';
+
+const faqs = [
+  {
+    q: 'Can it run off an RV or Sprinter auxiliary 12V battery?',
+    a: 'Yes. The controller accepts standard DC 12V input (rated DC 10V–18V) and converts it to AC 60V—no household inverter needed.',
+  },
+  {
+    q: 'Which kit fits a driver-to-passenger van divider?',
+    a: 'Use the 150 × 75 cm Large-Format Kit for single-piece divider glass, or send your exact width and height by email for custom sizing.',
+  },
+  {
+    q: 'Does it replace dusty RV curtains and blinds?',
+    a: 'Yes. When parked and powered off, the glass turns frosted for instant privacy with zero rattling blinds or moving fabric tracks.',
+  },
+];
+
+const jsonLd = wrapGraph([
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  buildWebPageSchema({
+    title: pageTitle,
+    description: pageDesc,
+    pathname,
+    imagePath: '/images/demo-v2/real-showroom.jpg',
+    dateModified: '2026-12-30',
+  }),
+  buildBreadcrumbSchema(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'Applications', href: '/applications/' },
+      { label: 'RV, Van & Commercial' },
+    ],
+    pathname
+  ),
+  buildVideoSchema({
+    name: 'White PDLC Privacy Film Clear Switching for Van & RV Glass',
+    description: 'White frosted privacy film toggling clear—ideal for daylight camper and partition glass.',
+    thumbnailPath: '/images/b2-media/poster-white-flower-clear.jpg',
+    contentPath: '/videos/b2-media/white-flower-clear.mp4',
+  }),
+  buildFaqSchema(faqs, pathname),
+]);
 ---
 
-<HubPageShell hub={HUBS['applications/rv-van-commercial-vehicles']} />
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  pathname={pathname}
+  indexable={isProductionBuild()}
+  ogImage="/images/demo-v2/real-showroom.jpg"
+  ogImageAlt="Switchable privacy glass panels for luxury vans, RVs, and commercial builds"
+  jsonLd={jsonLd}
+>
+  <section class="hub-hero" style="padding: 4.5rem 0 3.5rem;">
+    <div class="hub-hero-bg" aria-hidden="true">
+      <img src={withBase('/images/demo-v2/real-showroom.jpg')} alt="" />
+      <div class="hub-hero-scrim"></div>
+    </div>
+    <div class="container hub-hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span>/</span>
+        <a href={withBase('/applications/')}>Applications</a>
+        <span>/</span>
+        <span aria-current="page">RV, Van &amp; Commercial</span>
+      </nav>
+      <p class="ed-kicker ed-kicker-dark">UPFITTERS &amp; FLEETS · 12V NATIVE</p>
+      <h1>Smart Privacy Film for Vans, Sprinters &amp; RVs</h1>
+      <p class="lead">
+        Replace rattling curtains and blinds with instant electric privacy dividers and camper
+        glass—direct from the line for conversion shops.
+      </p>
+      <div class="actions">
+        <a
+          class="btn btn-primary"
+          href={`${withBase('/contact/')}?intent=wholesale&tier=shop-wholesale&kit=large-format-rear-roof-kit&source=${encodeURIComponent(pathname)}`}
+        >
+          Email for Upfitter Pricing
+        </a>
+        <a class="btn btn-glass" href={withBase('/products/large-format-rear-roof-kit/')}>
+          150 × 75 cm Divider Kit
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Unique Upfitter Cards -->
+  <section class="section surface-paper" style="padding: 3.75rem 0;">
+    <div class="container">
+      <div class="ed-brief" data-geo-capsule style="margin-bottom: 2.5rem;">
+        <div class="ed-brief-main">
+          <p class="ed-kicker">UPFITTER SUMMARY</p>
+          <h2 class="ed-brief-title">Built for Sprinter dividers, VIP MPVs &amp; camper builds</h2>
+          <p class="ed-brief-body">
+            TSCDRIVE kits run straight off standard <strong>DC 12V</strong> house batteries (no AC
+            inverter). Use the <strong>150 × 75 cm kit</strong> for driver dividers or{' '}
+            <strong>MODEL-D</strong> for separate rear camper windows. Public prices stay hidden;
+            leave your email for shop and fleet pricing.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-3" style="gap: 1.5rem;">
+        <EvidenceMediaCard
+          kicker="Daylight Cabin · Video"
+          title="Bright Frosted White Privacy"
+          caption="Clean daylight look for RV sleeping areas and lounge dividers."
+          img="/images/b2-media/poster-white-flower-clear.jpg"
+          video="/videos/b2-media/white-flower-clear.mp4"
+        />
+        <EvidenceMediaCard
+          kicker="Divider Panels · Video"
+          title="Dual-Pane White Privacy Demo"
+          caption="Instant driver-to-passenger separation at the press of a remote."
+          img="/images/b2-media/poster-dual-white-closeup.jpg"
+          video="/videos/b2-media/dual-white-closeup.mp4"
+        />
+        <EvidenceMediaCard
+          kicker="Direct Dispatch"
+          title="Pre-Wired Rolls for Repeat Builds"
+          caption="Busbar-ready film rolls packed cleanly for conversion shops."
+          img="/images/factory/dispatch-wired-rolls.jpg"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Quick Upfitter Benefits + FAQ -->
+  <section class="section surface-white" style="padding: 3.75rem 0;">
+    <div class="container">
+      <div class="ed-col-3" style="margin-bottom: 3rem;">
+        <div class="ed-col-item">
+          <span class="ed-mono-note">01 / Partitions</span>
+          <h3>Instant VIP Separation</h3>
+          <p>Switch interior divider glass clear to talk or frosted for private calls—zero curtains.</p>
+        </div>
+        <div class="ed-col-item">
+          <span class="ed-mono-note">02 / 12V Direct</span>
+          <h3>Fits House Battery Systems</h3>
+          <p>Takes fused DC 10V–18V input directly from camper or MPV auxiliary power rails.</p>
+        </div>
+        <div class="ed-col-item">
+          <span class="ed-mono-note">03 / Custom Cuts</span>
+          <h3>Standard or Custom Sizes</h3>
+          <p>Stock 100 × 50 cm and 150 × 75 cm sheets, or email exact divider sizes for custom cuts.</p>
+        </div>
+      </div>
+
+      <div class="ed-split-block">
+        <div class="ed-split-left">
+          <p class="ed-kicker">UPFITTER FAQ</p>
+          <h2 style="font-size: 1.5rem;">Van &amp; RV Answers</h2>
+        </div>
+        <div class="ed-split-right">
+          <div class="ed-faq-list">
+            {faqs.map((faq) => (
+              <details class="ed-faq-row">
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContextualCta
+    eyebrow="VAN & RV CONVERSION SUPPLY"
+    heading="Leave your email for upfitter & multi-build pricing"
+    lead="Tell us your divider or window sizes and expected build volume."
+    primaryLabel="Email for Fleet & Shop Pricing"
+    intent="wholesale"
+    tier="shop-wholesale"
+    kit="large-format-rear-roof-kit"
+    source={pathname}
+    secondaryLabel="Wholesale Supply"
+    secondaryHref="/for-business/wholesale/"
+  />
+</BaseLayout>

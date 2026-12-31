@@ -1,6 +1,209 @@
 ---
-import HubPageShell from '../../components/HubPageShell.astro';
-import { HUBS } from '../../data/hubs';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EvidenceMediaCard from '../../components/EvidenceMediaCard.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
+import siteData from '../../data/site.json';
+import { isProductionBuild } from '../../lib/content';
+import { withBase } from '../../lib/url';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildVideoSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  wrapGraph,
+} from '../../lib/schema';
+
+const pathname = '/technology/colors-vlt-black-grey-white/';
+const pageTitle = `White, Grey & Black Electric Window Tint Comparison | ${siteData.brandName}`;
+const pageDesc =
+  'Compare White, Grey (Light Black), and Black (Deep Black) car PDLC smart film side by side with real videos and honest Pending VLT status.';
+
+const faqs = [
+  {
+    q: 'Which color is most popular with tint shops?',
+    a: 'Grey (Light Black) matches factory privacy glass best while switching clearly, making it the easiest default option for most cars and sunroofs.',
+  },
+  {
+    q: 'Why don’t you list exact VLT % numbers yet?',
+    a: 'Supplier images show conflicting numbers (like 35% vs. 40% for Grey). We only publish numbers after real meter tests—request a 3-color swatch pack to see them live.',
+  },
+];
+
+const jsonLd = wrapGraph([
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  buildWebPageSchema({
+    title: pageTitle,
+    description: pageDesc,
+    pathname,
+    imagePath: '/images/b2-media/poster-white-plant-tone.jpg',
+    dateModified: '2026-12-30',
+  }),
+  buildBreadcrumbSchema(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'Technology', href: '/technology/' },
+      { label: 'Colors & Tone Guide' },
+    ],
+    pathname
+  ),
+  buildVideoSchema({
+    name: 'White PDLC Smart Film Clear to Frosted Switch',
+    description: 'White car smart film switching live from clear to bright frosted privacy.',
+    thumbnailPath: '/images/home-v4/poster-tone-white.jpg',
+    contentPath: '/videos/home-v4/tone-white-demo.mp4',
+  }),
+  buildVideoSchema({
+    name: 'Grey PDLC Smart Film Clear to Frosted Switch',
+    description: 'Grey (Light Black) car smart film switching on real glass.',
+    thumbnailPath: '/images/home-v4/poster-tone-grey.jpg',
+    contentPath: '/videos/home-v4/tone-grey-demo.mp4',
+  }),
+  buildVideoSchema({
+    name: 'Black PDLC Smart Film Clear to Darkest Switch',
+    description: 'Black (Deep Black) car smart film switching between clear and darkest privacy.',
+    thumbnailPath: '/images/home-v4/poster-tone-black.jpg',
+    contentPath: '/videos/home-v4/tone-black-demo.mp4',
+  }),
+  buildFaqSchema(faqs, pathname),
+]);
 ---
 
-<HubPageShell hub={HUBS['technology/colors-vlt-black-grey-white']} />
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  pathname={pathname}
+  indexable={isProductionBuild()}
+  ogImage="/images/b2-media/poster-white-plant-tone.jpg"
+  ogImageAlt="White, Grey, and Black car PDLC smart film tone comparison"
+  jsonLd={jsonLd}
+>
+  <section class="hub-hero" style="padding: 4.5rem 0 3.5rem;">
+    <div class="hub-hero-bg" aria-hidden="true">
+      <img src={withBase('/images/b2-media/poster-white-plant-tone.jpg')} alt="" />
+      <div class="hub-hero-scrim"></div>
+    </div>
+    <div class="container hub-hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span>/</span>
+        <a href={withBase('/technology/')}>Technology</a>
+        <span>/</span>
+        <span aria-current="page">Colors</span>
+      </nav>
+      <p class="ed-kicker ed-kicker-dark">FILM COLORS · 3 OPTIONS</p>
+      <h1>White · Grey · Black Smart Film</h1>
+      <p class="lead">
+        All 3 kits come in 3 colors. Watch each color switch live—zero guesswork, honest Pending
+        VLT status until lab tested.
+      </p>
+      <div class="actions">
+        <a
+          class="btn btn-primary"
+          href={`${withBase('/contact/')}?intent=sample-kit&tier=sample-1-kit&tone=all-3-tones&source=${encodeURIComponent(pathname)}`}
+        >
+          Request 3-Color Swatches
+        </a>
+        <a class="btn btn-glass" href={withBase('/products/')}>See All 3 Kits</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Color Live Videos -->
+  <section class="section surface-paper" style="padding: 3.75rem 0;">
+    <div class="container">
+      <div class="grid grid-3" style="gap: 1.5rem; margin-bottom: 2.5rem;">
+        <EvidenceMediaCard
+          kicker="White"
+          title="White — Clear ↔ Bright Frosted"
+          caption="Clean daylight look for RVs and bright interior dividers."
+          img="/images/home-v4/poster-tone-white.jpg"
+          video="/videos/home-v4/tone-white-demo.mp4"
+        />
+        <EvidenceMediaCard
+          kicker="Grey (Light Black)"
+          title="Grey — Clear ↔ Neutral Frosted"
+          caption="Matches factory car privacy glass cleanly. Most popular pick."
+          img="/images/home-v4/poster-tone-grey.jpg"
+          video="/videos/home-v4/tone-grey-demo.mp4"
+        />
+        <EvidenceMediaCard
+          kicker="Black (Deep Black)"
+          title="Black — Clear ↔ Darkest Tone"
+          caption="Darkest look for show builds, VIP vans, and bright glass roofs."
+          img="/images/home-v4/poster-tone-black.jpg"
+          video="/videos/home-v4/tone-black-demo.mp4"
+        />
+      </div>
+
+      <div class="table-wrap ed-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Color</th>
+              <th>Look (ON ↔ OFF)</th>
+              <th>Best For</th>
+              <th>VLT / Haze / UVR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>White</strong></td>
+              <td>Clear ↔ Bright frosted white</td>
+              <td>RVs, daylight dividers, demos</td>
+              <td class="nowrap"><span class="ed-status-inline"><span class="ed-dot ed-dot-amber"></span>Pending meter test</span></td>
+            </tr>
+            <tr>
+              <td><strong>Grey (Light Black)</strong></td>
+              <td>Clear ↔ Neutral smoked grey</td>
+              <td>Sunroofs &amp; most cars</td>
+              <td class="nowrap"><span class="ed-status-inline"><span class="ed-dot ed-dot-amber"></span>Pending meter test</span></td>
+            </tr>
+            <tr>
+              <td><strong>Black (Deep Black)</strong></td>
+              <td>Clear ↔ Darkest privacy black</td>
+              <td>Show cars &amp; VIP rear cabins</td>
+              <td class="nowrap"><span class="ed-status-inline"><span class="ed-dot ed-dot-amber"></span>Pending meter test</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-white" style="padding: 3.5rem 0;">
+    <div class="container">
+      <div class="ed-split-block">
+        <div class="ed-split-left">
+          <p class="ed-kicker">COLOR FAQ</p>
+          <h2 style="font-size: 1.5rem;">Picking the Right Tone</h2>
+        </div>
+        <div class="ed-split-right">
+          <div class="ed-faq-list">
+            {faqs.map((faq) => (
+              <details class="ed-faq-row">
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContextualCta
+    eyebrow="3-COLOR SAMPLE PACK"
+    heading="See White, Grey & Black in your own shop light"
+    lead="Leave your email for sample swatch pricing and factory-direct kit quotes."
+    primaryLabel="Email for Swatch Quote"
+    intent="sample-kit"
+    tier="sample-1-kit"
+    tone="all-3-tones"
+    source={pathname}
+    secondaryLabel="How PDLC Works"
+    secondaryHref="/technology/how-pdlc-smart-film-works/"
+  />
+</BaseLayout>

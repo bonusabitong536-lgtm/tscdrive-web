@@ -40,12 +40,14 @@ interface KitMediaTile {
 
 interface ProductProfile {
   eyebrow: string;
+  heroImg: string;
   shortLead: string;
   heroSpecs: string[];
   summaryTitle: string;
   summaryText: string;
   toneImageMap: Record<string, string>;
   mediaWall: KitMediaTile[];
+  bottomProof: KitMediaTile[];
   videoMeta?: { title: string; caption: string; src: string; poster: string };
   faqs: Array<{ q: string; a: string }>;
 }
@@ -53,6 +55,7 @@ interface ProductProfile {
 const profiles: Record<string, ProductProfile> = {
   'independent-control-kit': {
     eyebrow: 'MODEL-D · REMOTE CONTROL WINDOW TINT',
+    heroImg: '/images/demo-v2/hero-privacy.jpg',
     shortLead: '1 control box per window + 10-key remote. Switch each window alone or all at once.',
     heroSpecs: ['100 × 50 cm / Sheet', '2-Door or 4-Door', '10-Key Remote', '0.45 mm Dry-Fit'],
     summaryTitle: 'Why pick the MODEL-D Independent Control Kit?',
@@ -64,24 +67,25 @@ const profiles: Record<string, ProductProfile> = {
       'Deep Black': withBase('/images/clean-v3/indep-black.jpg'),
     },
     videoMeta: {
-      title: '1080P Wireless Remote Switching Demo',
+      title: 'Multi-Panel Wireless Remote Switching Demo',
       caption: 'Real glass toggling clear and frosted using the wireless remote.',
-      src: '/videos/demo-v2/reel-02-remote-hd.mp4',
-      poster: '/images/demo-v2/poster-reel-02.jpg',
+      src: '/videos/b2-media/remote-4panel-bench.mp4',
+      poster: '/images/b2-media/poster-remote-4panel-bench.jpg',
     },
     mediaWall: [
       {
         kicker: 'Remote Demo Video',
-        title: '1080P Handheld Remote Toggle',
-        caption: 'Instant clear-to-frosted switch on real car glass.',
-        img: '/images/demo-v2/poster-reel-02.jpg',
-        video: '/videos/demo-v2/reel-02-remote-hd.mp4',
+        title: '4-Panel Wireless Remote Switch',
+        caption: 'Instant clear-to-frosted control across multiple car glass panels.',
+        img: '/images/b2-media/poster-remote-4panel-bench.jpg',
+        video: '/videos/b2-media/remote-4panel-bench.mp4',
       },
       {
-        kicker: 'In The Box',
-        title: '0.45 mm Full Hardware Flatlay',
-        caption: 'Film sheets, individual boxes, harnesses & remote.',
-        img: '/images/demo-v2/kit-flatlay.jpg',
+        kicker: 'Multi-Key Control',
+        title: 'Handheld Remote Toggle Test',
+        caption: 'Direct remote switching response across multiple glass zones.',
+        img: '/images/unique-v1/poster-remote-multikey-demo.jpg',
+        video: '/videos/unique-v1/remote-multikey-demo.mp4',
       },
       {
         kicker: 'Direct Packing',
@@ -94,6 +98,27 @@ const profiles: Record<string, ProductProfile> = {
         title: 'Local CR2032 Battery Needed',
         caption: 'Remotes ship without coin batteries per airline rules.',
         img: '/images/demo-v2/remote-cr2032.jpg',
+      },
+    ],
+    bottomProof: [
+      {
+        kicker: '01 / Cleanroom',
+        title: 'Dust-Controlled Processing Line',
+        caption: 'Clean environment for 0.45 mm optical film.',
+        img: '/images/factory/cleanroom-corridor.jpg',
+      },
+      {
+        kicker: '02 / Precision Prep',
+        title: 'Cleanroom Sheet Trimming',
+        caption: 'Trimmed neatly prior to copper busbar bonding.',
+        img: '/images/factory/poster-qc-trimming.jpg',
+        video: '/videos/factory/qc-trimming.mp4',
+      },
+      {
+        kicker: '03 / Safe Zones',
+        title: 'Rear & Parked Privacy First',
+        caption: 'Check local road laws before installing on front driving glass.',
+        img: '/images/demo-v2/real-cabin.jpg',
       },
     ],
     faqs: [
@@ -121,6 +146,7 @@ const profiles: Record<string, ProductProfile> = {
   },
   'synchronous-control-kit': {
     eyebrow: '1-TO-4 SYNCHRONOUS KIT · ADJUSTABLE WINDOW TINT',
+    heroImg: '/images/demo-v2/real-white-cabin.jpg',
     shortLead: '1 central 1-to-4 control box + 3-key remote. Faster shop install with one-button switching.',
     heroSpecs: ['100 × 50 cm / Sheet', '1-to-4 Central Box', '3-Key Remote', '0.45 mm Dry-Fit'],
     summaryTitle: 'When should shops pick the Synchronous (1-to-4) Kit?',
@@ -153,16 +179,37 @@ const profiles: Record<string, ProductProfile> = {
         video: '/videos/demo-v2/install-dryfit-full.mp4',
       },
       {
-        kicker: 'Direct Packing',
-        title: 'Shockproof Roll & Box Dispatch',
-        caption: 'Insulated rolls packed with matched 1-to-4 box & remote.',
-        img: '/images/factory/dispatch-shockproof-kits.jpg',
+        kicker: 'Wired Rolls',
+        title: 'Pre-Wired Roll Inventory',
+        caption: 'Ready-to-pack automotive rolls with copper busbar leads.',
+        img: '/images/factory/dispatch-wired-rolls.jpg',
       },
       {
         kicker: 'Air-Freight Note',
         title: 'Local CR2032 Battery Needed',
         caption: 'Add a standard local CR2032 3V coin cell before pairing.',
         img: '/images/demo-v2/remote-cr2032.jpg',
+      },
+    ],
+    bottomProof: [
+      {
+        kicker: '01 / Backlit QC',
+        title: 'Optical Roll Inspection Table',
+        caption: 'Visual defect screening before cutting kits.',
+        img: '/images/factory/roll-inspection-light.jpg',
+      },
+      {
+        kicker: '02 / Electrode Prep',
+        title: 'Silver-Paste Edge Screening',
+        caption: 'Uniform conductive border for reliable switching.',
+        img: '/images/factory/poster-qc-silver-paste.jpg',
+        video: '/videos/factory/qc-silver-paste.mp4',
+      },
+      {
+        kicker: '03 / Quick Switch',
+        title: 'One-Button Cabin Privacy',
+        caption: 'Simple wiring ideal for busy tint & PPF bays.',
+        img: '/images/demo-v2/real-garage.jpg',
       },
     ],
     faqs: [
@@ -186,6 +233,7 @@ const profiles: Record<string, ProductProfile> = {
   },
   'large-format-rear-roof-kit': {
     eyebrow: '150 × 75 CM LARGE-FORMAT ROOF & REAR KIT',
+    heroImg: '/images/demo-v2/hero-car.jpg',
     shortLead: '1 oversized 150 × 75 cm sheet + single control box for panoramic roofs, rear glass & van dividers.',
     heroSpecs: ['150 × 75 cm (59.06 × 29.53 in)', 'Single-Zone Box', '3-Key Remote', '0.45 mm Dry-Fit'],
     summaryTitle: 'What is the 150 × 75 cm Roof & Rear Kit made for?',
@@ -217,16 +265,38 @@ const profiles: Record<string, ProductProfile> = {
         img: '/images/demo-v2/real-handheld.jpg',
       },
       {
-        kicker: 'Electrode Detail',
-        title: '0.45 mm Copper Busbar Edge',
+        kicker: 'Electrode Detail · Video',
+        title: 'Copper Busbar Edge Bonding',
         caption: 'Trim non-busbar sides only; keep 2–3 mm edge gap.',
-        img: '/images/demo-v2/real-busbar.jpg',
+        img: '/images/factory/poster-qc-copper-busbar.jpg',
+        video: '/videos/factory/qc-copper-busbar.mp4',
       },
       {
         kicker: 'Direct Packing',
-        title: 'Foam-Protected Roll Dispatch',
-        caption: 'Ships rolled in shockproof sleeves with control box.',
-        img: '/images/factory/dispatch-shockproof-kits.jpg',
+        title: 'Sealed Roll Inventory',
+        caption: 'Ships rolled in dust-sealed wrap with control box.',
+        img: '/images/factory/dispatch-sealed-rolls.jpg',
+      },
+    ],
+    bottomProof: [
+      {
+        kicker: '01 / Slitting Line',
+        title: 'Wide-Format Master Roll Cutting',
+        caption: 'Precision sizing for oversized 150 × 75 cm sheets.',
+        img: '/images/factory/roll-slitting-line.jpg',
+      },
+      {
+        kicker: '02 / Power-On QC',
+        title: 'Pre-Shipment Test Rack',
+        caption: 'Checked under power before export packing.',
+        img: '/images/factory/poster-qc-burnin-test.jpg',
+        video: '/videos/factory/qc-burnin-test.mp4',
+      },
+      {
+        kicker: '03 / Coating Line',
+        title: 'Cleanroom Roll Handling',
+        caption: 'Processed in controlled dust-free equipment.',
+        img: '/images/factory/roll-coating-machine.jpg',
       },
     ],
     faqs: [
@@ -252,12 +322,14 @@ const profiles: Record<string, ProductProfile> = {
 
 const activeProfile: ProductProfile = profiles[data.slug] ?? {
   eyebrow: `KIT SPEC · ${data.id}`,
+  heroImg: '/images/demo-v2/hero-privacy.jpg',
   shortLead: data.description,
   heroSpecs: ['DC 12V to AC 60V', '0.45 mm PDLC', 'Dry-Fit Only', '3 Colors'],
   summaryTitle: `Overview of ${data.title}`,
   summaryText: data.description,
   toneImageMap: {},
   mediaWall: [],
+  bottomProof: [],
   faqs: [
     {
       q: 'Are optical specs verified on this fixture?',
@@ -360,7 +432,7 @@ const jsonLd = wrapGraph([
   <!-- Compact Dark Hero -->
   <section class="hub-hero" style="padding: 4rem 0 3.25rem;">
     <div class="hub-hero-bg" aria-hidden="true">
-      <img src={withBase('/images/demo-v2/hero-privacy.jpg')} alt="" />
+      <img src={withBase(activeProfile.heroImg)} alt="" />
       <div class="hub-hero-scrim"></div>
     </div>
     <div class="container hub-hero-inner">
@@ -609,27 +681,19 @@ const jsonLd = wrapGraph([
   <!-- Direct Line QC Proof + Compliance Strip + Collapsed FAQ -->
   <section class="section surface-white" style="padding: 3.75rem 0;">
     <div class="container">
-      <div class="grid grid-3" style="gap: 1.5rem; margin-bottom: 2.75rem;">
-        <EvidenceMediaCard
-          kicker="01 / Cleanroom"
-          title="Dust-Free Roll Cutting"
-          caption="Processed on cleanroom slitting machines."
-          img="/images/factory/roll-slitting-line.jpg"
-        />
-        <EvidenceMediaCard
-          kicker="02 / Power-On QC"
-          title="Pre-Shipment Test Rack"
-          caption="Checked under power before export packing."
-          img="/images/factory/poster-qc-burnin-test.jpg"
-          video="/videos/factory/qc-burnin-test.mp4"
-        />
-        <EvidenceMediaCard
-          kicker="03 / Safe Zones"
-          title="Sunroof & Partition First"
-          caption="Check local road laws before installing on front driving glass."
-          img="/images/demo-v2/hero-car.jpg"
-        />
-      </div>
+      {activeProfile.bottomProof.length > 0 && (
+        <div class="grid grid-3" style="gap: 1.5rem; margin-bottom: 2.75rem;">
+          {activeProfile.bottomProof.map((tile) => (
+            <EvidenceMediaCard
+              kicker={tile.kicker}
+              title={tile.title}
+              caption={tile.caption}
+              img={tile.img}
+              video={tile.video}
+            />
+          ))}
+        </div>
+      )}
 
       <div class="ed-split-block">
         <div class="ed-split-left">

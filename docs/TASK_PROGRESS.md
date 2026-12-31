@@ -49,20 +49,26 @@
 | `T-022` | Phase 2 | 执行骨架统一改版第 1 批（核心转化与产品共 10 页：首页 Plain English 润色 + `/products/` + 3 款产品页 + 4 个 `/for-business/*` 页 + `/about/`），全线对齐“多图多视频 + 极少文字 + Plain English + 源头产线直供（隐藏价格、留邮箱）” | `done` | 2026-12-28 | 已完成 10 页重构与润色：首页、`products/index.astro`、`ProductLayout.astro`（覆盖 3 款产品页）、`for-business/{index,installer-program,wholesale,distributors}.astro`、`about.astro`；`astro check` 64 文件 0 error/0 warning/0 hint，双模式构建 0 断链，浏览器 5 页实机巡检全 0 缺陷 |
 | `T-023` | Phase 2 | 升级顶部全局导航：将 `About` 移入一级导航，并为 `For Business` 增加 4 项二级下拉菜单（同步兼容桌面悬停/键盘聚焦与移动端折叠子列表） | `done` | 2026-12-28 | 已更新 `src/data/navigation.json`、`src/components/Header.astro`、`src/styles/global.css` |
 | `T-024` | Phase 2 | 处理 `公司图片.png`（去 `INCARPASSION` 与 `incarpassion.com` 水印、保留真实公司名）并结合 `公司信息.txt` 完整接入首页公司板块、`/about/`、`/contact/`、Footer、Schema 与 `llms.txt` | `done` | 2026-12-28 | 已无损修图导出 `public/images/factory/company-profile-banner.jpg`（1400×350，4:1 全宽不裁切，干净移除 `INCARPASSION` 与 `incarpassion.com` 水印并完整保留 `广州市天朗汽车用品有限公司` / `Guangzhou Tianlang Car Accessories Co., Ltd.`）；已接入 `site.json`、`schema.ts`（`Organization.legalName` + `PostalAddress`）、`HomeArchitectural.astro`（Section 07 顶部全宽横幅 + 公司信息条）、`about.astro`、`contact.astro`、`Footer.astro`、`llms.txt.ts`；双模式构建 0 错误 0 断链，浏览器实机截图验收通过 |
-| `T-025` | Phase 2 | 新增「素材严禁同页重复、跨页尽量错开」项目规则，增补新无水印实拍图片与视频素材，并对已改版页面及构建门禁完成全量素材去重 | `paused` | 2026-12-30 | 已写入 `AGENTS.md` §1.7；已从无水印素材库新转码 6 条演示视频与封面至 `public/videos/unique-v1/` & `public/images/unique-v1/`；已完成首页、`about.astro`、`for-business/*` 共 6 页去重；待后续继续清理 `ProductLayout.astro`、`sunroof-panoramic-roof.astro`、`installation.astro` 同页重复 |
-| `T-026` | Phase 2 | 按用户授权将首页 8 栏目精简版、第 1 批骨架改版（10 页）、新二级导航、公司无水印横幅与实体信息、部分去重素材提交并推送至 `origin/main` 更新 GitHub Pages 预览 | `done` | 2026-12-30 | 已推送至 `github.com/gasslerweismandh932-creator/tscdrive-demo`（`main` 分支，严格排除本地微信截图与原始素材），触发 GitHub Pages 自动部署预览 |
+| `T-025` | Phase 2 | 新增「素材严禁同页重复、跨页尽量错开」项目规则，增补新无水印实拍图片与视频素材，并对全站已改版页面及构建产物完成同页零重复审计 | `done` | 2026-12-30 | 已写入 `AGENTS.md` §1.7；转码 6 条 `unique-v1/` 与 10 条 `b2-media/` 无水印轻量演示视频及封面；重排 `ProductLayout.astro`、`sunroof-panoramic-roof.astro`、`installation.astro` 等页面，全站 **27/27 生产 HTML 页** 实测 **0 同页重复图片/视频** |
+| `T-026` | Phase 2 | 按用户授权将首页 8 栏目精简版、第 1 批骨架改版（10 页）、新二级导航、公司无水印横幅与实体信息、部分去重素材提交并推送至 `origin/main` 更新 GitHub Pages 预览 | `done` | 2026-12-30 | 已推送至 `github.com/gasslerweismandh932-creator/tscdrive-demo`（`main` 分支 `43ef830`，严格排除本地微信截图与原始素材），触发 GitHub Pages 自动部署预览 |
+| `T-027` | Phase 2 | 执行骨架统一改版第 2 批（9 页：4 个 `/applications/*` + 4 个 `/technology/*` + `/installation/`），全面升级为「多图多视频 + 极少文字 + Plain English + 零同页重复素材 + 源头产线直供（隐藏价格、留邮箱）」 | `done` | 2026-12-30 | 9 页全部完工（4 应用 + 4 技术 + 施工页），并新增 10 条无水印轻量化视频至 `public/videos/b2-media/`；修复 3 处内联标签漏空格；双模式构建 0 错误 0 断链，27/27 生产页 0 同页重复，浏览器抽检 4 页全通过 |
+| `T-028` | Phase 2 | 使用 `seo-seed-keyword-builder` V2.0（Mode A）对 `TSCDRIVE`（`US_en` 主市场）执行 24 维种子词重构、7 类竞品/生态站点核验与逐页 URL 拓词（对接现有 135 词基线及 180 天规划表「待二次拓词」盲区） | `done` | 2026-12-31 | 已产出 `outputs/seo-seed-mode-a-20261231/deliverables/US_en/` 全套 6 份交付物（**0 错误 0 警告**）：177 纯种子词（含 63 条不含产品名任务词/问句，对照旧 135 词净增 178 条候选需求）、15 个已核实竞品裸域名（21 个全生态实体，新确认强直竞品 `cartint.com` 及 `smartfilm.com` 汽车板块）、27 个实测 HTTP 200 完整内页 URL、10 条待验证问句与 6 条 Gated/商机监测词；未执行 `git commit`/`push` |
+| `T-029` | Phase 2 | 按用户授权将第 2 批 9 页改版、`ProductLayout.astro` 去重与 `b2-media/` 10 条无水印视频素材提交推送至 `origin/main` 更新 GitHub Pages 预览 | `done` | 2026-12-31 | 已推送至 `github.com/gasslerweismandh932-creator/tscdrive-demo`（`main` 分支，严格排除本地 `outputs/` 与微信截图），触发 GitHub Pages 自动部署预览 |
 | `T-018` | Phase 2 | 为 `工厂素材/` 文件夹下全部图片与视频建立素材索引文件，描述内容、场景与可用性 | `done` | 2026-12-20 | 已生成 `工厂素材/MEDIA_INDEX.md`（覆盖 3 张图片 + 6 个视频，含分辨率/时长、内容场景、水印/合规提醒及按场景检索） |
 
 ---
 
 ## 3. 最新交接备忘（Next Session Handoff）
 
-- **更新时间**：2026-12-30 20:32
+- **更新时间**：2026-12-31 21:06
 - **当前已完成与已确认**：
-  1. **骨架统一改版第 1 批（10 页）+ 导航升级 + 实体公司信息与无水印横幅 + 部分去重素材（`T-022`–`T-025`）**：
-     - 10 个核心转化与产品页均已拉齐为「多图多视频 + 极少文字 + Plain English + 源头产线直供（隐藏价格、留邮箱）」，导航已新增 `About` 一级项与 `For Business` 四项二级下拉菜单。
-     - 公司三联横幅 `public/images/factory/company-profile-banner.jpg` 已无损去除 `INCARPASSION` 与 `incarpassion.com` 水印、保留真实公司名，并与 `公司信息.txt` 完整接入首页 Section 07、`/about/`、`/contact/`、全局 Footer、`Organization` Schema 与 `/llms.txt`。
-     - `T-025` 去重已写入 `AGENTS.md` §1.7、新转码 `public/videos/unique-v1/`（6 条）并完成首页 / `about` / `for-business/*` 共 6 页去重；剩余 `ProductLayout.astro`、`sunroof-panoramic-roof.astro`、`installation.astro` 同页重复待后续收尾。
-     - 校验：`astro check` 64 文件 0 error/0 warning/0 hint，`build:test` & `build:prod` 0 断链 0 泄漏。
+  1. **第 1 批（10 页）+ 第 2 批（9 页）骨架改版与全站 27/27 页零同页素材重复审计全部完成并已推送预览（`T-022`–`T-027`、`T-029`）**：
+     - 全站 19 个核心页面均已对齐「多图多视频 + 极少文字 + Plain English + 源头产线直供（隐藏价格、留邮箱）」，`/for-business/oem-custom-supply/` 继续严格 Gated 锁定。
+     - 累计新转码 16 条无水印轻量视频（`unique-v1/` 6 条 + `b2-media/` 10 条），生产构建 HTML 实测 **27/27 页 0 同页重复图片/视频**。
+     - 校验：`astro check` 64 文件 0 error/0 warning/0 hint，`build:test` & `build:prod` 0 断链 0 泄漏，浏览器抽检 4 页通过并修复 3 处跨行内联漏空格。
+  2. **V2.0 Mode A（`US_en` 主市场）24 维种子词重构完成（`T-028`）**：
+     - 产物位于 `outputs/seo-seed-mode-a-20261231/deliverables/US_en/`（177 纯种子词 / 15 核实竞品裸域名 / 27 完整内页 URL，0 错误 0 警告）。下一步可将 `01_seeds_pure.txt`、`02_competitor_domains_pure.txt` 与 `03_page_urls_pure.txt` 投喂 Google Ads 关键词规划师 / Semrush 跑出真实导出表后，再用 V2.0 **Mode B** 做增量复盘。
+  3. **GitHub 预览状态**：第 1 批（`43ef830`）与第 2 批（`T-029`）均已推送至 `origin/main` 触发 GitHub Pages 自动部署预览；本地 `outputs/` 与根目录微信截图均保持排除未提交。
 - **下一优先任务**：
-  - 推送本次预览更新到 GitHub `origin/main`（`T-026`）；后续待用户验收后，完成 `T-025` 剩余去重收尾并推进 **第 2 批（9 页：4 个 `/applications/*` + 4 个 `/technology/*` + `/installation/`）** 与 **第 3 批（7 页 + 定稿标准文档 `v1.0`）**。
+  - 选项 A：用本轮 Mode A 三份纯文本投喂 Google Ads 关键词规划师 / Semrush（US EN）导表，回流执行 **Mode B 增量复盘**，优先补齐 180 天规划表 141 篇「待二次拓词」；或按需再独立拆跑 `UK_en`/`AU_en`/`UAE`/`SA` 等市场。
+  - 选项 B：待用户验收第 2 批 9 页后，推进 **第 3 批（7 页：`/blog/` + 5 个 Hybrid Hub + `/contact/` 润色 + `docs/PAGE_TEMPLATE_STANDARDS.md` 定稿升为 `v1.0`）**。
